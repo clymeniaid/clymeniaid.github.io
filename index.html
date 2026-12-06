@@ -70,7 +70,7 @@ audio{width:100%}
   <div style="font-size:50px">🔒</div>
   <h2 style="margin:10px 0 5px">CLYMENIA</h2>
   <p style="opacity:.7;font-size:14px;margin:0 0 20px">Masukkan Kode Aktivasi Kamu</p>
-  <input id="kodeInput" placeholder="Contoh: CLY-001" style="padding:14px;width:100%;max-width:280px;border-radius:12px;border:none;text-align:center;font-size:16px;text-transform:uppercase">
+  <input id="kodeInput" placeholder="Contoh: Masukkan Kode Kamu" style="padding:14px;width:100%;max-width:280px;border-radius:12px;border:none;text-align:center;font-size:16px;text-transform:uppercase">
   <button onclick="cekKode()" style="margin-top:12px;padding:14px 20px;width:100%;max-width:280px;border-radius:12px;border:none;background:#e91e63;color:white;font-weight:bold;font-size:16px">BUKA UNDANGAN</button>
   <p id="pesanSalah" style="color:#ff6b6b;display:none;margin-top:10px">Kode Salah. Hubungi Penjual.</p>
 </div>
@@ -592,20 +592,25 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js');
 }
 </script>
-  <script>
-const DAFTAR_KODE = ["CLY-001","CLY-002","CLY-003"];
-function cekKode(){
-  const kode = document.getElementById('kodeInput').value.trim().toUpperCase();
-  if(DAFTAR_KODE.includes(kode)){
+<script>
+let sheetID = '1665SFfo0YvDf32IeedFC0tA-y-B1td3hyRgVJxsXu6c';
+let url = `https://docs.google.com/spreadsheets/d/${sheetID}/export?format=csv`;
+
+async function cekKode(){
+  let kode = document.getElementById('kodeInput').value.trim().toUpperCase();
+  let res = await fetch(url);
+  let text = await res.text();
+  let rows = text.split('\n').map(r => r.split(','));
+  let ketemu = rows.find(r => r[0].trim().toUpperCase() == kode);
+  if(ketemu && ketemu[2].trim().toUpperCase() == 'AKTIF'){
     localStorage.setItem('clymenia_unlocked', kode);
-    document.getElementById('lockScreen').style.display='none';
+    document.getElementById('lockScreen').style.display = 'none';
   } else {
-    document.getElementById('pesanSalah').style.display='block';
+    document.getElementById('pesanSalah').style.display = 'block';
   }
 }
 if(localStorage.getItem('clymenia_unlocked')){
-  const s = document.getElementById('lockScreen');
-  if(s) s.style.display='none';
+  document.getElementById('lockScreen').style.display = 'none';
 }
 </script>
 </html>
