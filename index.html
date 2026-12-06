@@ -66,6 +66,14 @@ audio{width:100%}
 .player-status{background:#FFF3CD;border:1px solid #FFD966;border-radius:10px;padding:10px;margin:10px 0;font-size:12px;color:#5A2A5A}
 .pin-warn{background:#FFE0E0;border:1px solid #FF9A9A;border-radius:10px;padding:10px;margin:8px 0;font-size:12px;color:#8A0000}
 </style></head><body>
+  <div id="lockScreen" style="position:fixed;inset:0;background:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;padding:20px;text-align:center;color:white;font-family:sans-serif">
+  <div style="font-size:50px">🔒</div>
+  <h2 style="margin:10px 0 5px">CLYMENIA</h2>
+  <p style="opacity:.7;font-size:14px;margin:0 0 20px">Masukkan Kode Aktivasi Kamu</p>
+  <input id="kodeInput" placeholder="Contoh: CLY-001" style="padding:14px;width:100%;max-width:280px;border-radius:12px;border:none;text-align:center;font-size:16px;text-transform:uppercase">
+  <button onclick="cekKode()" style="margin-top:12px;padding:14px 20px;width:100%;max-width:280px;border-radius:12px;border:none;background:#e91e63;color:white;font-weight:bold;font-size:16px">BUKA UNDANGAN</button>
+  <p id="pesanSalah" style="color:#ff6b6b;display:none;margin-top:10px">Kode Salah. Hubungi Penjual.</p>
+</div>
 <div class="landing" id="page-landing"><div class="heart">🤍</div><h1>CLYMENIA</h1><p>Musiknya berdua.<br>Lagu, Foto, Puisi, Surat & Tanggal Jadian kita dalam 1 aplikasi.</p><button class="btn-landing" onclick="show('page-daftar')">Mulai Kisah Kita 🤍</button><button class="btn-landing2" onclick="show('page-login')">Aku Sudah Punya Akun • Masuk</button></div>
 <div class="phone hide" id="page-daftar"><br><div class="logo">CLY<span>MENIA</span></div><p class="small">Bikin kisah musik kalian berdua ♡</p><div class="card"><h3>Daftar Akun</h3><input id="r-nama" placeholder="Nama Kamu"><input id="r-pasangan" placeholder="Nama Pasangan Kamu"><label class="small" style="text-align:left;display:block">Tanggal Jadian</label><input id="r-tgl" type="date"><input id="r-pin" type="password" placeholder="Buat PIN 6 Digit - Jangan pake 123456 / tanggal lahir!" maxlength="6" inputmode="numeric"><p class="small" style="text-align:left">Jangan pake 123456, 000000, atau tanggal jadian. Pake PIN yang cuma kalian berdua yang tau.</p><button class="main" onclick="daftar()">Buat Akun & Masuk ❤️</button><button class="main btn2" onclick="show('page-login')">Udah punya akun? Login</button></div></div>
 <div class="phone hide" id="page-login"><br><div class="logo">CLY<span>MENIA</span></div><p class="small">Selamat datang kembali ♡</p><div class="card"><h3>Masuk</h3><input id="l-pin" type="password" placeholder="Masukkan PIN 6 Digit kamu" maxlength="6" inputmode="numeric"><div id="pin-lock-info"></div><button class="main" id="btn-login" onclick="login()">Masuk 🎵</button><button class="main btn2" onclick="show('page-lupa')">Lupa PIN?</button><button class="main btn2" onclick="show('page-daftar')">Belum punya akun? Daftar</button><hr><p class="small">Buat pembeli baru / ganti pasangan:</p><button class="main btn2" style="border-color:#FF5D8F!important;color:#FF5D8F!important" onclick="resetAkun()">🔄 Akun Baru - Hapus Akun Lama</button></div></div>
@@ -582,6 +590,22 @@ setInterval(function(){
 </body><script>
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js');
+}
+</script>
+  <script>
+const DAFTAR_KODE = ["CLY-001","CLY-002","CLY-003"];
+function cekKode(){
+  const kode = document.getElementById('kodeInput').value.trim().toUpperCase();
+  if(DAFTAR_KODE.includes(kode)){
+    localStorage.setItem('clymenia_unlocked', kode);
+    document.getElementById('lockScreen').style.display='none';
+  } else {
+    document.getElementById('pesanSalah').style.display='block';
+  }
+}
+if(localStorage.getItem('clymenia_unlocked')){
+  const s = document.getElementById('lockScreen');
+  if(s) s.style.display='none';
 }
 </script>
 </html>
