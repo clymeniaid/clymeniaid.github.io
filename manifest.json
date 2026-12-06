@@ -1,8 +1,7 @@
 {
   "name": "CLYMENIA",
   "short_name": "CLYMENIA",
-  "description": "Undangan Premium",
-  "start_url": ".",
+  "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#000000",
   "theme_color": "#000000",
