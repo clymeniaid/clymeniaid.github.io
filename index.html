@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="id"><head><link rel="manifest" href="manifest.json"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Clymenia</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#FDECF2;color:#5A2A5A}
+.hide{display:none!important}.phone{max-width:430px;margin:10px auto;background:#FFF8F0;border-radius:32px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.2);padding-bottom:20px}
+.landing{max-width:430px;margin:0 auto;min-height:100vh;min-height:100dvh;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;background:url('https://i.ibb.co.com/6cjnGGFh/IMG-20261204-WA0021.jpg') center/cover no-repeat}
+.landing::before{content:"";position:absolute;inset:0;background:url('cover.jpg') center/cover no-repeat;z-index:0}
+.landing>*{position:relative;z-index:2}
+.landing .heart{font-size:64px}
+.landing h1{display:none}
+.landing p{font-size:18px;line-height:1.5;color:#E8E8E8;margin:0 0 22px}
+.btn-landing{width:100%;background:#fff;color:#000;border:none;border-radius:99px;padding:16px;font-weight:800;font-size:18px;cursor:pointer;margin:6px 0}
+.btn-landing2{width:100%;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:16px;font-size:17px;cursor:pointer;margin:6px 0}
+.top{margin:14px;background:#FFE8F0;border:1px solid #F5C6D8;border-radius:18px;padding:14px;display:flex;justify-content:space-between;align-items:center}
+.top b{font-size:22px}.top button{width:auto;padding:9px 12px;border-radius:12px;border:none;font-weight:800;font-size:12px;cursor:pointer}.btn-ungu{background:#E8D5F2;color:#7A4A9A}.btn-pink{background:#F5A9C2;color:#fff}
+.hero{text-align:center;padding:6px 16px}.hero h1{font-size:52px;line-height:.95;margin:4px 0;color:#9B4A9A;font-family:Georgia,serif}.hero p{color:#A97AA5;font-size:14px}
+.card{margin:14px;background:#FFFDF8;border:1px solid #F5D6E0;border-radius:20px;padding:16px}
+input,textarea{width:100%;background:#FFF;border:1px solid #F0C0D0;border-radius:12px;padding:12px;margin:6px 0;font-size:14px}
+button.main{width:100%;background:#F2A9C6;color:#fff;border:none;border-radius:12px;padding:13px;font-weight:800;cursor:pointer;margin:6px 0}.btn2{background:#fff!important;color:#7A4A9A!important;border:1px solid #E8C0D0!important}
+.mini-player{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#FDECF2;border-radius:16px;padding:12px;cursor:pointer}.mini-player img{width:52px;height:52px;border-radius:10px;object-fit:cover;flex-shrink:0}.mini-info{flex:1;min-width:0}.mini-info b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mini-info small{display:block;font-size:12px;color:#A97AA5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.ctrl{display:flex;gap:8px;align-items:center;justify-content:center;width:100%;margin-top:2px}.ctrl button{width:36px;height:36px;border-radius:50%;border:none;font-size:13px;cursor:pointer;background:#D8A7E0;color:#fff;display:flex;align-items:center;justify-content:center;padding:0}.ctrl .play{width:44px;height:44px;background:#FF6FA5;font-size:15px}
+.progress{height:6px;background:#E8C0D0;border-radius:99px;margin:10px 0;overflow:hidden}.progress div{height:100%;width:0%;background:linear-gradient(90deg,#F28BB5,#B88BE0)}
+.dual{display:flex;gap:10px;margin:14px}.dual div{flex:1;border-radius:16px;padding:14px}.pinkbox{background:#FFE3EE}.purplebox{background:#C9A8E8;color:#fff}
+.foto-count{background:#FFE8F0;border:1px solid #F5C6D8;border-radius:12px;padding:10px;text-align:center;font-weight:800;color:#9B4A9A;font-size:15px;margin-bottom:12px}
+.polaroids{display:grid;grid-template-columns:1fr 1fr;gap:12px;overflow:visible}
+.polaroid{background:#fff;padding:8px 8px 12px;border-radius:10px;box-shadow:0 3px 10px rgba(0,0,0,.1);text-align:center;transform:none;position:relative;cursor:pointer;min-width:0}
+.polaroid img{width:100%;height:150px;object-fit:cover;border-radius:8px;display:block;background:#FDECF2}
+.polaroid span{font-family:cursive;font-size:13px;color:#9B4A9A;display:block;margin-top:6px;word-break:break-word}
+.foto-modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.85);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px;flex-direction:column}
+.foto-modal.show{display:flex}
+.foto-modal img{max-width:100%;max-height:75vh;border-radius:12px;object-fit:contain}
+.foto-modal p{color:#fff;text-align:center;margin-top:12px}
+.foto-modal button{margin-top:10px;background:#FF5D8F;color:#fff;border:none;border-radius:99px;padding:12px 24px;font-weight:800;cursor:pointer}
+.del{position:absolute;top:2px;right:2px;background:#FF5D8F;color:#fff;border:none;border-radius:50%;width:24px;height:24px;cursor:pointer;z-index:10}.del2{background:#FF5D8F;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:800;cursor:pointer}
+.sticky{background:#FFD6E5;padding:12px 14px;border-radius:4px;transform:rotate(-1deg);font-style:italic;font-size:14px}
+.logo{font-size:38px;font-weight:900;text-align:center;color:#9B4A9A;font-family:Georgia,serif}.logo span{color:#F28BB5}.small{color:#A97AA5;font-size:13px;text-align:center}
+.item{background:#FFFDF8;border:1px solid #F5D6E0;border-radius:12px;padding:12px;margin:8px 0;display:flex;gap:8px;align-items:center;justify-content:space-between}
+.tabs{display:flex;gap:6px;overflow:auto;padding:0 14px}.tabs button{white-space:nowrap;width:auto;padding:9px 14px;border-radius:99px;border:1px solid #F0C0D0;background:#fff;color:#7A4A9A;font-weight:700;cursor:pointer}.tabs .on{background:#F2A9C6;color:#fff}
+.theme{position:fixed;bottom:20px;left:14px;right:14px;background:#fff;border-radius:18px;padding:16px;display:none;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.empty{text-align:center;color:#C07A9A;font-size:13px;padding:10px}
+audio{width:100%}
+.badge{font-size:10px;background:#B88BE0;color:#fff;padding:3px 8px;border-radius:99px}
+.player-full{position:fixed;top:0;left:0;right:0;bottom:0;background:linear-gradient(180deg,#2A0A3A 0%,#1A0A25 40%,#0A0A0A 100%);color:#fff;z-index:1000;display:flex;flex-direction:column;padding:16px;max-width:430px;margin:0 auto;transform:translateY(100%);transition:transform .3s;overflow-y:auto}
+.player-full.show{transform:translateY(0)}
+.sp-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#B3B3B3}
+.sp-top b{color:#fff;font-size:12px;letter-spacing:1px}
+.sp-cover{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;margin:18px 0 14px;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.sp-row{display:flex;justify-content:space-between;align-items:center}
+.sp-judul{font-size:28px;font-weight:900;line-height:1.1}
+.sp-penyanyi{font-size:16px;color:#B3B3B3;margin-top:4px}
+.sp-heart{font-size:32px;background:#fff;color:#FF2D55;border:none;cursor:pointer;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;z-index:20}
+.sp-progress{height:4px;background:#4D4D4D;border-radius:99px;margin:18px 0 8px;overflow:hidden}
+.sp-progress div{height:100%;background:#fff;width:0%}
+.sp-waktu{display:flex;justify-content:space-between;font-size:12px;color:#B3B3B3}
+.sp-ctrl{display:flex;justify-content:space-between;align-items:center;margin:16px 0}
+.sp-ctrl button{background:none;border:none;color:#fff;font-size:22px;cursor:pointer}
+.sp-ctrl .sp-play{width:72px;height:72px;background:#fff;color:#000;border-radius:50%;font-size:28px;font-weight:900}
+.sp-actions{display:flex;gap:10px;margin-top:10px;position:relative;z-index:20}
+.sp-actions button{flex:1;border-radius:99px;padding:14px;border:none;font-weight:800;cursor:pointer;font-size:14px;position:relative;z-index:20}
+.btn-like{background:#F28BB5;color:#fff}.btn-share{background:#fff;color:#000}.btn-like.on{background:#FF2D55}
+.sp-lyrics{background:rgba(255,255,255,.08);border-radius:12px;padding:12px;margin-top:12px;font-size:14px;line-height:1.6;color:#E8C0D0;font-style:italic;text-align:center}
+.single-embed{margin-top:12px;position:relative;z-index:1}.single-embed iframe{width:100%;height:80px;border:none;border-radius:12px}
+.single-embed small{color:#B3B3B3;font-size:11px}
+.backup-box{background:#E8F5E9;border:1px solid #A5D6A7;border-radius:14px;padding:12px;margin:14px;display:flex;gap:8px}
+.backup-box button{flex:1;border:none;border-radius:10px;padding:11px;font-weight:800;cursor:pointer;font-size:13px}
+.pasangan-box{background:#FFF0F5;border:1px solid #F5A9C2;border-radius:14px;padding:12px;margin:14px}
+.player-status{background:#FFF3CD;border:1px solid #FFD966;border-radius:10px;padding:10px;margin:10px 0;font-size:12px;color:#5A2A5A}
+.pin-warn{background:#FFE0E0;border:1px solid #FF9A9A;border-radius:10px;padding:10px;margin:8px 0;font-size:12px;color:#8A0000}
+</style></head><body>
+<div class="landing" id="page-landing"><div class="heart">🤍</div><h1>CLYMENIA</h1><p>Musiknya berdua.<br>Lagu, Foto, Puisi, Surat & Tanggal Jadian kita dalam 1 aplikasi.</p><button class="btn-landing" onclick="show('page-daftar')">Mulai Kisah Kita 🤍</button><button class="btn-landing2" onclick="show('page-login')">Aku Sudah Punya Akun • Masuk</button></div>
+<div class="phone hide" id="page-daftar"><br><div class="logo">CLY<span>MENIA</span></div><p class="small">Bikin kisah musik kalian berdua ♡</p><div class="card"><h3>Daftar Akun</h3><input id="r-nama" placeholder="Nama Kamu"><input id="r-pasangan" placeholder="Nama Pasangan Kamu"><label class="small" style="text-align:left;display:block">Tanggal Jadian</label><input id="r-tgl" type="date"><input id="r-pin" type="password" placeholder="Buat PIN 6 Digit - Jangan pake 123456 / tanggal lahir!" maxlength="6" inputmode="numeric"><p class="small" style="text-align:left">Jangan pake 123456, 000000, atau tanggal jadian. Pake PIN yang cuma kalian berdua yang tau.</p><button class="main" onclick="daftar()">Buat Akun & Masuk ❤️</button><button class="main btn2" onclick="show('page-login')">Udah punya akun? Login</button></div></div>
+<div class="phone hide" id="page-login"><br><div class="logo">CLY<span>MENIA</span></div><p class="small">Selamat datang kembali ♡</p><div class="card"><h3>Masuk</h3><input id="l-pin" type="password" placeholder="Masukkan PIN 6 Digit kamu" maxlength="6" inputmode="numeric"><div id="pin-lock-info"></div><button class="main" id="btn-login" onclick="login()">Masuk 🎵</button><button class="main btn2" onclick="show('page-lupa')">Lupa PIN?</button><button class="main btn2" onclick="show('page-daftar')">Belum punya akun? Daftar</button><hr><p class="small">Buat pembeli baru / ganti pasangan:</p><button class="main btn2" style="border-color:#FF5D8F!important;color:#FF5D8F!important" onclick="resetAkun()">🔄 Akun Baru - Hapus Akun Lama</button></div></div>
+<div class="phone hide" id="page-lupa"><br><div class="logo">CLY<span>MENIA</span></div><div class="card"><h3>Lupa PIN? Verifikasi Dulu</h3><p class="small">Isi 2 ini bener semua, baru PIN muncul. Biar orang lain ga bisa ngintip.</p><label class="small" style="text-align:left;display:block">Tanggal Jadian</label><input id="f-tgl" type="date"><input id="f-pasangan" placeholder="Nama Pasangan Kamu (harus persis)"><button class="main" onclick="lupa()">Cek & Tampilkan PIN</button><button class="main btn2" onclick="show('page-login')">Balik ke Login</button><p id="f-hasil" class="small"></p></div></div>
+<div class="phone hide" id="page-ganti-pin"><br><div class="logo">CLY<span>MENIA</span></div><div class="card"><h3>🔒 Ganti PIN</h3><p class="small">Harus tau PIN lama dulu</p><input id="g-pin-lama" type="password" placeholder="PIN Lama (6 digit)" maxlength="6" inputmode="numeric"><input id="g-pin-baru" type="password" placeholder="PIN Baru (6 digit)" maxlength="6" inputmode="numeric"><button class="main" onclick="gantiPin()">Ganti PIN</button><button class="main btn2" onclick="show('page-home')">Batal - Balik ke Home</button></div></div>
+<div class="phone hide" id="page-home">
+<div class="top"><div><b id="h-nama-top">Lavenya ♡</b><br><span id="h-kisah-top">& pasangan</span><br><small id="sapa">Selamat Pagi,</small></div><div><button class="btn-ungu" onclick="keluar()">☰ Keluar</button> <button class="btn-pink" onclick="downloadKenangan()">⬇ Download<br>Kenangan</button> <button class="btn-ungu" onclick="openTheme()">🎨</button></div></div>
+<div class="backup-box"><button style="background:#4CAF50;color:#fff" onclick="backupData()">⬇ Backup Data</button><button style="background:#fff;color:#2E7D32;border:1px solid #A5D6A7" onclick="document.getElementById('restore-file').click()">⬆ Restore Data</button><input type="file" id="restore-file" accept=".json" style="display:none" onchange="restoreData(event)"></div>
+<div class="pasangan-box"><b>💌 Kirim ke Pasangan</b><p class="small" style="text-align:left">Pasangan buka dari HP dia, tanpa daftar ulang. Link ini isinya data kalian saat ini.</p><button class="main" onclick="kirimKePasangan()">💌 Buat Link Pasangan & Kirim ke WA</button><button class="main btn2" onclick="salinLinkPasangan()">📋 Salin Link Pasangan Aja</button><button class="main btn2" onclick="show('page-ganti-pin')">🔒 Ganti PIN</button><p class="small" id="pasangan-info">Belum ada link pasangan. Pencet tombol di atas.</p></div>
+<p class="small" style="margin:-8px 14px 0">Backup dulu sebelum ganti HP, biar data ga ilang! File backup simpan di WA / Drive kalian.</p>
+<div class="hero"><h1>Musiknya<br>berdua.</h1><p>Playlist romantis untuk kalian berdua ♡</p></div>
+<div class="card"><h3>🎵 Playlist Kita</h3>
+<div class="mini-player" onclick="openPlayer()"><img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=200"><div class="mini-info"><b id="judul-now">Belum ada lagu</b><small id="penyanyi-now">Tambah lagu dulu ♡</small><small id="waktu-now">Klik buat buka Full Player</small></div><div class="ctrl"><button onclick="event.stopPropagation();prevLagu()">⏮</button><button class="play" id="btn-play" onclick="event.stopPropagation();togglePlay()">▶</button><button onclick="event.stopPropagation();nextLagu()">⏭</button></div></div>
+<div class="progress"><div id="bar-progress"></div></div>
+<audio id="audio-player" preload="metadata"></audio>
+<div class="player-status" id="player-status">💡 Tips: MP3 yang di-upload sekarang udah ke-save permanen di HP, ga ilang kalo refresh! Pake link YouTube yang ada video-nya, atau link Musik track.</div>
+<div style="display:flex;gap:8px"><input id="in-lagu-judul" placeholder="Judul Lagu"><input id="in-lagu-penyanyi" placeholder="Penyanyi"></div>
+<input id="in-lagu-link" placeholder="Tempel Link: YouTube / Musik / MP3">
+<input type="file" accept="audio/*" id="in-lagu-file">
+<button class="main" onclick="tambahLagu()">+ Tambah Lagu</button>
+<div id="list-lagu"></div></div>
+<div class="dual"><div class="pinkbox">💗 <b><span id="h-hari">0</span> HARI<br>BERSAMA</b><br><small>sejak <span id="h-tgl">-</span></small></div><div class="purplebox">🗓 <b><span id="h-anni">-</span> hari lagi - <span id="h-anni-tgl">-</span></b><br><small>Menuju anniversary kita</small></div></div>
+<div class="tabs"><button class="on" onclick="tab('puisi',this)">✍️ Puisi</button><button onclick="tab('surat',this)">💌 Surat / Catatan</button><button onclick="tab('foto',this)">📸 Foto</button></div>
+<div class="card" id="tab-puisi"><h3>🪶 Puisi untukmu</h3><p style="font-style:italic;font-size:14px" id="puisi-preview">Belum ada puisi, tulis puisi pertama kalian ♡</p><input id="in-puisi-judul" placeholder="Judul Puisi"><textarea id="in-puisi-isi" placeholder="Tulis puisimu..."></textarea><button class="main" onclick="tambahPuisi()">+ Simpan Puisi</button><div id="list-puisi"></div></div>
+<div class="card hide" id="tab-surat"><h3>✏️ Catatan</h3><p class="sticky" id="surat-preview">Belum ada catatan, tulis catatan pertama kalian ♡</p><br><input id="in-surat-untuk" placeholder="Untuk Siapa?"><textarea id="in-surat-isi" placeholder="Tulis surat / catatan..."></textarea><button class="main" onclick="tambahSurat()">+ Simpan Surat</button><div id="list-surat"></div></div>
+<div class="card hide" id="tab-foto"><h3>📷 Foto Kenangan</h3><div class="foto-count" id="foto-count">📸 Galeri Kita - 0 Foto</div><div class="polaroids" id="list-foto-polaroid"></div><br><input id="in-foto-kisah" placeholder="Cerita foto ini... (boleh kosong)"><input type="file" accept="image/*" id="in-foto-file"><button class="main" id="btn-foto" onclick="tambahFoto()">+ Tambah Foto</button><div id="list-foto"></div><div style="margin-top:14px;text-align:center"><small>📸 Ganti Foto Utama</small><input type="file" accept="image/*" onchange="gantiFoto(event)"></div></div></div>
+<div class="foto-modal" id="foto-modal" onclick="if(event.target===this) tutupFoto()"><img id="foto-modal-img" src=""><p id="foto-modal-cap"></p><button onclick="tutupFoto()">Tutup ✕</button></div>
+<div class="player-full" id="sp-full">
+<div class="sp-top"><span onclick="closePlayer()" style="font-size:22px;cursor:pointer">⌄</span><b>MEMUTAR DARI PLAYLIST<br><span style="color:#F28BB5">PLAYLIST KITA ♡</span></b><span style="font-size:20px">⋮</span></div>
+<img class="sp-cover" id="sp-cover" src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600">
+<div class="sp-row"><div><div class="sp-judul" id="sp-judul">Belum ada lagu</div><div class="sp-penyanyi" id="sp-penyanyi">Clymenia</div></div><button class="sp-heart" id="sp-heart" onclick="toggleLike()">♡</button></div>
+<div class="sp-progress"><div id="sp-bar"></div></div>
+<div class="sp-waktu"><span id="sp-kiri">00:00</span><span id="sp-kanan">03:30</span></div>
+<div class="sp-ctrl"><button>🔀</button><button onclick="prevLagu()">⏮</button><button class="sp-play" id="sp-play" onclick="togglePlay()">▶</button><button onclick="nextLagu()">⏭</button><button>🔁</button></div>
+<div class="sp-actions"><button class="btn-like" id="btn-like" onclick="toggleLike()"><span id="like-text">❤️ Like</span> <span id="like-count">0</span></button><button class="btn-share" onclick="shareLagu()">↗ Share Lagu</button></div>
+<div class="sp-lyrics" id="sp-lyrics">Lagu ini buat kita berdua, putar lagu ini sambil inget kenangan kita ya...</div>
+<div class="single-embed"><small>▶ Player lagu - CUMA 1, biar ga sember:</small><div id="single-embed-box"></div><button class="main" style="background:#FF2D55;margin-top:10px" id="btn-buka-asli" onclick="bukaDiAplikasiAsli()">▶ Buka di YouTube / Musik - Dijamin Bunyi</button><p class="small" style="color:#FFD6E5;text-align:left" id="player-error">Kalo di dalem ga bunyi, pencet tombol merah di atas, langsung kebuka di aplikasi aslinya.</p></div>
+</div>
+<div class="theme" id="panel-tema"><b>🎨 Ganti Tema</b><br><button class="main" onclick="setTheme('pink')">🩷 Pink Pastel</button><button class="main btn2" onclick="setTheme('hitam')">🖤 Hitam Elegan</button><button class="main btn2" onclick="setTheme('putih')">🤍 Putih Bersih</button><button class="main btn2" onclick="setTheme('kopi')">🤎 Coklat Kopi</button><button class="main btn2" onclick="setTheme('sage')">🌿 Sage Green</button><button class="main btn2" onclick="setTheme('ungu')">💜 Ungu Neon</button><button class="main btn2" onclick="document.getElementById('panel-tema').style.display='none'">Tutup</button></div>
+<script>
+var DB={}; try{DB=JSON.parse(localStorage.getItem('clymenia-db')||'{}');}catch(e){DB={};}
+if(!DB.foto){DB.foto=[];}
+var idx=0; var isPlay=false; var liked=false; var likeCount=0; var audio=document.getElementById('audio-player'); var fakeTime=0; var fakeDur=210; var fakeTimer=null; var currentPlayingIdx=-1; var linkPasanganTerakhir=''; var gagalLogin=0; var lockSampai=0;
+function save(){ try{ var copy=JSON.parse(JSON.stringify(DB)); if(copy.foto){ for(var i=0;i<copy.foto.length;i++){ if(copy.foto[i].src && copy.foto[i].src.length>100){ delete copy.foto[i].src; } if(copy.foto[i].displayUrl){ delete copy.foto[i].displayUrl; } } } localStorage.setItem('clymenia-db',JSON.stringify(copy)); }catch(e){ alert('Memori penuh! Hapus foto lama dulu ya'); } }
+var mp3DB=null;
+function openMP3DB(cb){ if(mp3DB){ if(cb){cb(mp3DB);} return; } var req=indexedDB.open('clymenia-mp3',1); req.onupgradeneeded=function(e){ var db=e.target.result; if(!db.objectStoreNames.contains('mp3')){ db.createObjectStore('mp3',{keyPath:'id'}); } }; req.onsuccess=function(e){ mp3DB=e.target.result; if(cb){cb(mp3DB);} }; req.onerror=function(){ if(cb){cb(null);} }; }
+function simpanMP3KeDB(id,file,cb){ openMP3DB(function(db){ if(!db){ if(cb){cb(false);} return; } try{ var tx=db.transaction(['mp3'],'readwrite'); var st=tx.objectStore('mp3'); st.put({id:id,blob:file,name:file.name,type:file.type}); tx.oncomplete=function(){ if(cb){cb(true);} }; tx.onerror=function(){ if(cb){cb(false);} }; }catch(e){ if(cb){cb(false);} } }); }
+function ambilMP3DariDB(id,cb){ openMP3DB(function(db){ if(!db){ cb(null); return; } try{ var tx=db.transaction(['mp3'],'readonly'); var st=tx.objectStore('mp3'); var req=st.get(id); req.onsuccess=function(){ cb(req.result?req.result.blob:null); }; req.onerror=function(){ cb(null); }; }catch(e){ cb(null); } }); }
+function hapusMP3DariDB(id){ openMP3DB(function(db){ if(!db){return;} try{ var tx=db.transaction(['mp3'],'readwrite'); tx.objectStore('mp3').delete(id); }catch(e){} }); }
+// FIX SCREENSHOT PUTIH - FOTO PINDAH KE INDEXEDDB
+var fotoDB=null;
+function openFotoDB(cb){ if(fotoDB){ if(cb){cb(fotoDB);} return; } var req=indexedDB.open('clymenia-foto',1); req.onupgradeneeded=function(e){ var db=e.target.result; if(!db.objectStoreNames.contains('foto')){ db.createObjectStore('foto',{keyPath:'id'}); } }; req.onsuccess=function(e){ fotoDB=e.target.result; if(cb){cb(fotoDB);} }; req.onerror=function(){ if(cb){cb(null);} }; }
+function simpanFotoKeDB(id,blob,cb){ openFotoDB(function(db){ if(!db){ if(cb){cb(false);} return; } try{ var tx=db.transaction(['foto'],'readwrite'); tx.objectStore('foto').put({id:id,blob:blob}); tx.oncomplete=function(){ if(cb){cb(true);} }; tx.onerror=function(){ if(cb){cb(false);} }; }catch(e){ if(cb){cb(false);} } }); }
+function ambilFotoDariDB(id,cb){ openFotoDB(function(db){ if(!db){ cb(null); return; } try{ var tx=db.transaction(['foto'],'readonly'); var req=tx.objectStore('foto').get(id); req.onsuccess=function(){ cb(req.result?req.result.blob:null); }; req.onerror=function(){ cb(null); }; }catch(e){ cb(null); } }); }
+function hapusFotoDariDB(id){ if(!id){return;} openFotoDB(function(db){ if(!db){return;} try{ db.transaction(['foto'],'readwrite').objectStore('foto').delete(id); }catch(e){} }); }
+function getFotoUrl(f,cb){ if(f.displayUrl){ cb(f.displayUrl); return; } if(f.fotoId){ ambilFotoDariDB(f.fotoId,function(blob){ if(blob){ f.displayUrl=URL.createObjectURL(blob); cb(f.displayUrl); } else if(f.src && f.src.length>100){ cb(f.src); } else { cb(''); } }); } else if(f.src && f.src.length>100){ cb(f.src); } else { cb(''); } }
+function pulihkanSemuaMP3(cb){ if(!DB.lagu||!DB.lagu.length){ if(cb){cb();} return; } var perlu=0; var selesai=0; function cekSelesai(){ selesai++; if(selesai>=perlu){ if(cb){cb();} } } for(var i=0;i<DB.lagu.length;i++){ var l=DB.lagu[i]; if(l.tipe=='mp3-file' && l.mp3Id && (!l.link || l.link.indexOf('blob:')!==0)){ perlu++; (function(lagu){ ambilMP3DariDB(lagu.mp3Id,function(blob){ if(blob){ lagu.link=URL.createObjectURL(blob); } cekSelesai(); }); })(l); } } if(perlu==0){ if(cb){cb();} } }
+function show(id){ var ids=['page-landing','page-daftar','page-login','page-lupa','page-home','page-ganti-pin']; for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]); if(el){el.classList.add('hide');}} document.getElementById(id).classList.remove('hide'); }
+function daftar(){ var n=document.getElementById('r-nama').value; var p=document.getElementById('r-pasangan').value; var t=document.getElementById('r-tgl').value; var pin=document.getElementById('r-pin').value; if(!n||!p||!t||pin.length!=6){alert('Lengkapi semua! PIN harus 6 digit');return;} if(pin=='123456'||pin=='000000'||pin=='111111'||pin=='654321'){ if(!confirm('PIN ini gampang ditebak orang! Yakin tetep pake PIN ini?')){return;} } DB={nama:n,pasangan:p,tgl:t,pin:pin,lagu:[],puisi:[],surat:[],foto:[]}; save(); gagalLogin=0; masuk(); }
+function cekLock(){ if(lockSampai>Date.now()){ var sisa=Math.ceil((lockSampai-Date.now())/1000); document.getElementById('pin-lock-info').innerHTML='<div class="pin-warn">🔒 Ke-lock! Salah PIN 3x. Tunggu '+sisa+' detik lagi baru bisa coba lagi.</div>'; document.getElementById('btn-login').disabled=true; setTimeout(function(){ document.getElementById('btn-login').disabled=false; document.getElementById('pin-lock-info').innerHTML=''; }, (lockSampai-Date.now())); return true; } return false; }
+function login(){ if(cekLock()){return;} var pin=document.getElementById('l-pin').value; if(!DB.pin){alert('Belum daftar');show('page-daftar');return;} if(pin==DB.pin){ gagalLogin=0; document.getElementById('l-pin').value=''; masuk(); }else{ gagalLogin++; if(gagalLogin>=3){ lockSampai=Date.now()+60000; alert('Salah PIN 3x! Ke-lock 60 detik dulu biar ga bisa ditebak-tebak.'); gagalLogin=0; cekLock(); } else { alert('PIN Salah! Sisa kesempatan: '+(3-gagalLogin)+'x lagi, abis itu ke-lock 60 detik.'); } } }
+function lupa(){ var t=document.getElementById('f-tgl').value; var np=document.getElementById('f-pasangan').value.trim().toLowerCase(); if(!t||!np){ alert('Isi Tanggal Jadian + Nama Pasangan dulu!'); return; } if(t==DB.tgl && np==(DB.pasangan||'').toLowerCase()){ document.getElementById('f-hasil').innerText='Verifikasi bener! PIN kamu: '+DB.pin+' - Jangan kasih ke orang lain ya!'; }else{ document.getElementById('f-hasil').innerText='Verifikasi GAGAL! Tanggal Jadian / Nama Pasangan salah. Coba lagi.'; } }
+function gantiPin(){ var lama=document.getElementById('g-pin-lama').value; var baru=document.getElementById('g-pin-baru').value; if(lama!=DB.pin){ alert('PIN Lama salah! Ga bisa ganti.'); return; } if(!baru||baru.length!=6){ alert('PIN Baru harus 6 digit!'); return; } if(baru==lama){ alert('PIN Baru sama kayak PIN Lama!'); return; } if(baru=='123456'||baru=='000000'){ if(!confirm('PIN ini gampang ditebak! Yakin tetep pake?')){return;} } DB.pin=baru; save(); document.getElementById('g-pin-lama').value=''; document.getElementById('g-pin-baru').value=''; alert('PIN berhasil diganti! Inget PIN baru kalian ya.'); show('page-home'); }
+function resetAkun(){ if(!confirm('Hapus akun lama? Nanti pembeli baru bisa daftar nama dia sendiri dari NOL. Lanjut?')){return;} localStorage.removeItem('clymenia-db'); DB={}; show('page-daftar'); document.getElementById('r-nama').value=''; document.getElementById('r-pasangan').value=''; document.getElementById('r-tgl').value=''; document.getElementById('r-pin').value=''; alert('Akun lama udah dihapus! Sekarang isi nama kalian sendiri ya'); }
+function backupData(){ if(!DB.pin){alert('Belum ada data, daftar dulu ya!');return;} var dataStr=JSON.stringify({app:'Clymenia',versi:1,tanggal:new Date().toISOString(),data:DB}); var blob=new Blob([dataStr],{type:'application/json'}); var url=URL.createObjectURL(blob); var a=document.createElement('a'); a.href=url; a.download='clymenia-backup-'+(DB.nama||'kita')+'-'+new Date().toISOString().slice(0,10)+'.json'; a.click(); setTimeout(function(){URL.revokeObjectURL(url);},1000); alert('Backup berhasil! Simpan file ini di WA / Drive / HP kalian. Kalo ganti HP, tinggal pencet Restore Data + pilih file ini.'); }
+function restoreData(e){ var f=e.target.files[0]; if(!f){return;} var r=new FileReader(); r.onload=function(){ try{ var j=JSON.parse(r.result); var d=j.data||j; if(!d.pin||!d.nama){alert('File backup salah! Pilih file clymenia-backup-...json yang bener');return;} if(!confirm('Balikin data '+d.nama+' & '+d.pasangan+'? Data yang sekarang di HP ini bakal keganti!')){return;} DB=d; if(!DB.lagu){DB.lagu=[];} if(!DB.puisi){DB.puisi=[];} if(!DB.surat){DB.surat=[];} if(!DB.foto){DB.foto=[];} save(); alert('Restore berhasil! Selamat datang kembali '+DB.nama+' ♡ MP3 yang lama mungkin perlu upload ulang kalo dari HP lama, karena MP3 ke-save di HP lama.'); masuk(); }catch(err){alert('File backup rusak! Coba file backup lain');} }; r.readAsText(f); e.target.value=''; }
+function buatLinkPasangan(){ if(!DB.pin){return '';} try{ var mini={nama:DB.nama,pasangan:DB.pasangan,tgl:DB.tgl,pin:DB.pin,lagu:DB.lagu||[],puisi:DB.puisi||[],surat:DB.surat||[],foto:(DB.foto||[]).slice(0,4)}; var kode=btoa(unescape(encodeURIComponent(JSON.stringify(mini)))); var base=location.href.split('#')[0]; return base+'#pasangan='+kode; }catch(e){ alert('Data kebanyakan foto! Hapus foto lama dulu atau pake Backup Data aja buat kirim ke pasangan via WA file.'); return ''; } }
+function kirimKePasangan(){ var link=buatLinkPasangan(); if(!link){return;} linkPasanganTerakhir=link; document.getElementById('pasangan-info').innerText='Link pasangan udah dibuat! Kirim link ini ke WA pasangan kamu ya.'; var teks='Sayang, ini Clymenia kita ♡ Pencet link ini, langsung kebuka playlist + foto + puisi kita di HP kamu: '+link; if(navigator.share){ navigator.share({title:'Clymenia kita - '+DB.nama+' & '+DB.pasangan, text:teks, url:link}).catch(function(){ salinLinkPasangan(); }); } else { var tmp=document.createElement('textarea'); tmp.value=teks; document.body.appendChild(tmp); tmp.select(); document.execCommand('copy'); document.body.removeChild(tmp); alert('Link pasangan udah dicopy! Tinggal paste ke WA pasangan kamu.'); } }
+function salinLinkPasangan(){ var link=linkPasanganTerakhir||buatLinkPasangan(); if(!link){return;} linkPasanganTerakhir=link; var tmp=document.createElement('textarea'); tmp.value=link; document.body.appendChild(tmp); tmp.select(); document.execCommand('copy'); document.body.removeChild(tmp); document.getElementById('pasangan-info').innerText='Link udah dicopy! Paste ke WA pasangan kamu.'; alert('Link pasangan udah dicopy!'); }
+function cekLinkPasangan(){ if(!location.hash || location.hash.indexOf('#pasangan=')!==0){return false;} try{ var kode=location.hash.replace('#pasangan=',''); var json=decodeURIComponent(escape(atob(kode))); var d=JSON.parse(json); if(!d.nama||!d.pin){return false;} if(DB.pin && DB.pin===d.pin && DB.nama===d.nama){ history.replaceState(null,'',location.href.split('#')[0]); return false; } if(!confirm('Ada kiriman dari '+d.nama+' & '+d.pasangan+' ♡ Mau buka Clymenia kalian di HP ini?')){ history.replaceState(null,'',location.href.split('#')[0]); return true; } DB=d; if(!DB.lagu){DB.lagu=[];} if(!DB.puisi){DB.puisi=[];} if(!DB.surat){DB.surat=[];} if(!DB.foto){DB.foto=[];} save(); history.replaceState(null,'',location.href.split('#')[0]); alert('Berhasil! Selamat datang '+DB.nama+' & '+DB.pasangan+' ♡ PIN kalian: '+DB.pin); masuk(); return true; }catch(e){ return false; } }
+function masuk(){ show('page-home'); var jam=new Date().getHours(); var sapa=jam<11?'Selamat Pagi,':jam<15?'Selamat Siang,':jam<18?'Selamat Sore,':'Selamat Malam,'; document.getElementById('sapa').innerText=sapa; document.getElementById('h-nama-top').innerText=DB.nama+' ♡'; document.getElementById('h-kisah-top').innerText='& '+DB.pasangan; document.getElementById('h-tgl').innerText=new Date(DB.tgl).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}); var diff=Math.floor((new Date()-new Date(DB.tgl))/(1000*60*60*24)); document.getElementById('h-hari').innerText=diff>0?diff:0; var next=new Date(DB.tgl); next.setFullYear(new Date().getFullYear()+1); if(next<new Date()){next.setFullYear(next.getFullYear()+1);} var sisa=Math.ceil((next-new Date())/(1000*60*60*24)); document.getElementById('h-anni').innerText=sisa; document.getElementById('h-anni-tgl').innerText=next.toLocaleDateString('id-ID',{day:'numeric',month:'long'}); pulihkanSemuaMP3(function(){ renderAll(); if(DB.lagu.length){ updatePlayerInfoOnly(); } }); }
+function keluar(){ show('page-login'); alert('Kamu keluar, tapi data TIDAK hilang. Login lagi pake PIN 6 digit.'); }
+function downloadKenangan(){ var txt='Clymenia - '+DB.nama+' dan '+DB.pasangan+' Tanggal Jadian: '+DB.tgl; var blob=new Blob([txt],{type:'text/plain'}); var url=URL.createObjectURL(blob); var a=document.createElement('a'); a.href=url; a.download='clymenia-kenangan.txt'; a.click(); setTimeout(function(){URL.revokeObjectURL(url);},1000); }
+function tab(t,el){ var arr=['puisi','surat','foto']; for(var i=0;i<arr.length;i++){document.getElementById('tab-'+arr[i]).classList.add('hide');} document.getElementById('tab-'+t).classList.remove('hide'); var btns=document.querySelectorAll('.tabs button'); for(var j=0;j<btns.length;j++){btns[j].classList.remove('on');} if(el){el.classList.add('on');} }
+function getYTId(url){ var m=url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/|v\/))([A-Za-z0-9_-]{11})/); return m?m[1]:null; }
+function getMusikId(url){ var m=url.match(/open\.spotify\.com\/(track|album|playlist)\/([A-Za-z0-9]+)/); return m?{type:m[1],id:m[2]}:null; }
+function tipeLabel(t){ if(t=='musik'){return 'Musik';} if(t=='youtube'){return 'YouTube';} if(t=='mp3'||t=='mp3-file'){return 'MP3';} return t; }
+function formatWaktu(s){ if(!s||isNaN(s)){return '00:00';} var m=Math.floor(s/60); var d=Math.floor(s%60); return (m<10?'0'+m:m)+':'+(d<10?'0'+d:d); }
+function stopFake(){ if(fakeTimer){clearInterval(fakeTimer); fakeTimer=null;} }
+function startFake(){ stopFake(); fakeTimer=setInterval(function(){ if(!isPlay){return;} fakeTime++; if(fakeTime>=fakeDur){fakeTime=0;} var pct=(fakeTime/fakeDur*100)+'%'; document.getElementById('sp-bar').style.width=pct; document.getElementById('bar-progress').style.width=pct; document.getElementById('sp-kiri').innerText=formatWaktu(fakeTime); document.getElementById('sp-kanan').innerText=formatWaktu(fakeDur); },1000); }
+function bukaDiAplikasiAsli(){ var l=DB.lagu[idx]; if(!l||!l.link){alert('Tambah lagu dulu!');return;} if(l.tipe=='mp3-file'){ alert('Ini file MP3 yang di-upload, udah ke-save di HP ini, langsung play di sini aja.'); return; } window.open(l.link,'_blank'); }
+function tambahLagu(){ var j=document.getElementById('in-lagu-judul').value; var pe=document.getElementById('in-lagu-penyanyi').value; var l=document.getElementById('in-lagu-link').value; var f=document.getElementById('in-lagu-file').files[0]; if(!j){alert('Isi judul lagu dulu');return;} if(f){ var mp3Id='mp3-'+Date.now()+'-'+Math.floor(Math.random()*10000); document.getElementById('player-status').innerText='Menyimpan MP3... jangan tutup dulu ya.'; simpanMP3KeDB(mp3Id,f,function(ok){ if(!ok){ alert('Gagal simpan MP3 permanen, coba lagi / pake link YouTube aja.'); return; } var url=URL.createObjectURL(f); DB.lagu.push({judul:j,penyanyi:pe,link:url,tipe:'mp3-file',mp3Id:mp3Id,like:0}); save(); renderAll(); document.getElementById('player-status').innerText='MP3 tersimpan permanen! Refresh pun ga ilang.'; playLagu(DB.lagu.length-1); openPlayer(); document.getElementById('in-lagu-file').value=''; }); return; } if(!l){alert('Tempel link atau upload file MP3');return;} if(l.indexOf('youtube.com')>=0||l.indexOf('youtu.be')>=0){ if(!getYTId(l)){ alert('Link YouTube salah! Harus link video, contoh: https://youtu.be/xxxxx atau youtube.com/watch?v=xxxxx. Jangan link channel / playlist.'); return; } } if(l.indexOf('spotify.com')>=0||l.indexOf('open.spotify')>=0){ if(!getMusikId(l)){ alert('Link Musik salah! Harus link TRACK, contoh: open.spotify.com/track/xxxxx. Jangan link playlist / artist.'); return; } } var tipe='mp3'; if(getYTId(l)){tipe='youtube';} else if(getMusikId(l)){tipe='musik';} DB.lagu.push({judul:j,penyanyi:pe,link:l,tipe:tipe,like:0}); save(); renderAll(); playLagu(DB.lagu.length-1); openPlayer(); document.getElementById('in-lagu-judul').value=''; document.getElementById('in-lagu-penyanyi').value=''; document.getElementById('in-lagu-link').value=''; document.getElementById('player-status').innerText='Lagu ditambah! Kalo di dalem ga bunyi, pencet tombol merah Buka di YouTube / Musik.'; }
+function playLagu(i){ if(i===currentPlayingIdx && isPlay){ openPlayerOnly(); return; } idx=i; liked=false; likeCount=0; if(DB.lagu[idx] && DB.lagu[idx].like){likeCount=DB.lagu[idx].like;} if(DB.lagu[idx] && DB.lagu[idx].liked){liked=true;} updateLikeUI(); updatePlayer(); }
+function openPlayerOnly(){ document.getElementById('sp-full').classList.add('show'); }
+function openPlayer(){ if(!DB.lagu.length){alert('Tambah lagu dulu!');return;} openPlayerOnly(); }
+function closePlayer(){ document.getElementById('sp-full').classList.remove('show'); }
+function updateLikeUI(){ var lt=document.getElementById('like-text'); var lc=document.getElementById('like-count'); if(lt){lt.innerText=liked?'❤️ Liked':'❤️ Like';} if(lc){lc.innerText=likeCount;} var bl=document.getElementById('btn-like'); if(bl){bl.className=liked?'btn-like on':'btn-like';} var h=document.getElementById('sp-heart'); if(h){h.innerText=liked?'❤️':'♡'; h.style.background=liked?'#FF2D55':'#fff'; h.style.color=liked?'#fff':'#FF2D55';} }
+function toggleLike(){ if(!DB.lagu.length){alert('Tambah lagu dulu!');return;} liked=!liked; if(liked){likeCount++;}else{if(likeCount>0){likeCount--;}} if(DB.lagu[idx]){DB.lagu[idx].like=likeCount; DB.lagu[idx].liked=liked; save(); renderAll();} updateLikeUI(); }
+function shareLagu(){ var l=DB.lagu[idx]; if(!l){alert('Tambah lagu dulu!');return;} var teks='Lagi dengerin '+l.judul+' - '+(l.penyanyi||'Clymenia')+' di Clymenia, playlist kita berdua! Link: '+(l.link||''); if(navigator.share){ navigator.share({title:'Clymenia - '+l.judul, text:teks, url:location.href}).catch(function(){}); } else { var tmp=document.createElement('textarea'); tmp.value=teks; document.body.appendChild(tmp); tmp.select(); document.execCommand('copy'); document.body.removeChild(tmp); alert('Link lagu udah dicopy! Tinggal paste ke WA / IG'); } }
+function updatePlayerInfoOnly(){ var l=DB.lagu[idx]; if(!l){return;} document.getElementById('judul-now').innerText=l.judul; document.getElementById('penyanyi-now').innerText=(l.penyanyi||'Clymenia')+' - '+tipeLabel(l.tipe); document.getElementById('waktu-now').innerText='Lagu '+(idx+1)+' dari '+DB.lagu.length; document.getElementById('sp-judul').innerText=l.judul; document.getElementById('sp-penyanyi').innerText=l.penyanyi||'Clymenia'; document.getElementById('sp-lyrics').innerHTML='Lagu '+l.judul+' - '+(l.penyanyi||'Clymenia')+', putar lagu ini sambil inget kenangan kita ya...'; var btn=document.getElementById('btn-buka-asli'); if(btn){ btn.innerText='▶ Buka di '+tipeLabel(l.tipe)+' - Dijamin Bunyi'; } }
+function updatePlayer(){ if(!DB.lagu.length){ return; } if(idx>=DB.lagu.length){idx=0;} currentPlayingIdx=idx; updatePlayerInfoOnly(); document.getElementById('single-embed-box').innerHTML=''; audio.pause(); audio.src=''; stopFake(); fakeTime=0; var l=DB.lagu[idx]; if(l.tipe=='youtube'){ var yid=getYTId(l.link); if(!yid){ document.getElementById('player-error').innerText='Link YouTube ini salah / kehapus. Pencet tombol merah buat cek di YouTube, atau hapus lagu ini & tambah link baru.'; return; } document.getElementById('single-embed-box').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+yid+'?autoplay=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen></iframe>'; document.getElementById('player-error').innerText='Kalo video ga muncul / ga bunyi, pencet tombol merah di bawah, langsung kebuka di YouTube.'; isPlay=true; document.getElementById('btn-play').innerText='⏸'; document.getElementById('sp-play').innerText='⏸'; startFake(); return; } if(l.tipe=='musik'){ var s=getMusikId(l.link); if(!s){ document.getElementById('player-error').innerText='Link Musik ini salah. Harus link track, bukan playlist.'; return; } document.getElementById('single-embed-box').innerHTML='<iframe src="https://open.spotify.com/embed/'+s.type+'/'+s.id+'" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>'; document.getElementById('player-error').innerText='Musik kadang minta login dulu di Musik. Kalo ga bunyi, pencet tombol merah di bawah.'; isPlay=true; document.getElementById('btn-play').innerText='⏸'; document.getElementById('sp-play').innerText='⏸'; startFake(); return; } if(l.tipe=='mp3-file' && l.mp3Id && (!l.link || l.link.indexOf('blob:')!==0)){ ambilMP3DariDB(l.mp3Id,function(blob){ if(blob){ l.link=URL.createObjectURL(blob); audio.src=l.link; audio.play().catch(function(){}); } else { document.getElementById('player-error').innerText='MP3 ini dari versi lama / kehapus. Upload ulang MP3-nya ya.'; } }); isPlay=true; document.getElementById('btn-play').innerText='⏸'; document.getElementById('sp-play').innerText='⏸'; return; } audio.src=l.link; audio.play().catch(function(){ document.getElementById('player-error').innerText='MP3 gagal diputar, file mungkin kehapus. Upload ulang MP3-nya ya.'; }); isPlay=true; document.getElementById('btn-play').innerText='⏸'; document.getElementById('sp-play').innerText='⏸'; }
+function togglePlay(){ var l=DB.lagu[idx]; if(!l){return;} if(l.tipe=='mp3'||l.tipe=='mp3-file'){ if(audio.paused){ if(l.mp3Id && (!l.link || l.link.indexOf('blob:')!==0)){ ambilMP3DariDB(l.mp3Id,function(blob){ if(blob){ l.link=URL.createObjectURL(blob); audio.src=l.link; audio.play(); } }); } else { audio.play(); } isPlay=true;document.getElementById('btn-play').innerText='⏸';document.getElementById('sp-play').innerText='⏸';}else{audio.pause();isPlay=false;document.getElementById('btn-play').innerText='▶';document.getElementById('sp-play').innerText='▶';} } else { alert('Pencet Play di player YouTube / Musik di bawah ya. Kalo ga bunyi, pencet tombol merah Buka di YouTube / Musik.'); openPlayerOnly(); } }
+function nextLagu(){ if(!DB.lagu.length){return;} idx=(idx+1)%DB.lagu.length; liked=false; likeCount=0; if(DB.lagu[idx] && DB.lagu[idx].like){likeCount=DB.lagu[idx].like;} if(DB.lagu[idx] && DB.lagu[idx].liked){liked=true;} updateLikeUI(); updatePlayer(); }
+function prevLagu(){ if(!DB.lagu.length){return;} idx=(idx-1+DB.lagu.length)%DB.lagu.length; liked=false; likeCount=0; if(DB.lagu[idx] && DB.lagu[idx].like){likeCount=DB.lagu[idx].like;} if(DB.lagu[idx] && DB.lagu[idx].liked){liked=true;} updateLikeUI(); updatePlayer(); }
+audio.addEventListener('ended', function(){ nextLagu(); });
+audio.addEventListener('error', function(){ document.getElementById('player-error').innerText='MP3 error! File kehapus / link rusak. Hapus lagu ini & tambah lagi.'; });
+audio.addEventListener('timeupdate', function(){ if(audio.duration){ var pct=(audio.currentTime/audio.duration*100)+'%'; document.getElementById('bar-progress').style.width=pct; document.getElementById('sp-bar').style.width=pct; document.getElementById('sp-kiri').innerText=formatWaktu(audio.currentTime); document.getElementById('sp-kanan').innerText=formatWaktu(audio.duration); } });
+function compressImageToBlob(file,cb){ var img=new Image(); var url=URL.createObjectURL(file); img.onload=function(){ try{ var canvas=document.createElement('canvas'); var max=900; var w=img.width||900; var h=img.height||900; if(w>max){h=Math.round(h*max/w);w=max;} if(h>max){w=Math.round(w*max/h);h=max;} canvas.width=w; canvas.height=h; var ctx=canvas.getContext('2d'); ctx.fillStyle='#ffffff'; ctx.fillRect(0,0,w,h); ctx.drawImage(img,0,0,w,h); URL.revokeObjectURL(url); canvas.toBlob(function(blob){ cb(blob||file); },'image/jpeg',0.72); }catch(e){ URL.revokeObjectURL(url); cb(file); } }; img.onerror=function(){ URL.revokeObjectURL(url); cb(file); }; img.src=url; }
+function compressImageFast(file,cb){ compressImageToBlob(file,function(blob){ var r=new FileReader(); r.onload=function(){ cb(r.result); }; r.readAsDataURL(blob); }); }
+function bukaFoto(i){ var f=DB.foto[i]; if(!f){return;} getFotoUrl(f,function(url){ if(!url){ alert('Foto ini rusak / dari versi lama, hapus & upload ulang ya'); return; } document.getElementById('foto-modal-img').src=url; document.getElementById('foto-modal-cap').innerText=f.kisah||''; document.getElementById('foto-modal').classList.add('show'); }); }
+function tutupFoto(){ document.getElementById('foto-modal').classList.remove('show'); }
+function tambahFoto(){ var inp=document.getElementById('in-foto-file'); var k=document.getElementById('in-foto-kisah').value||'Kenangan'; if(!inp.files||!inp.files[0]){alert('Pilih foto dulu ya!');return;} var btn=document.getElementById('btn-foto'); btn.innerText='Proses...'; btn.disabled=true; var file=inp.files[0]; compressImageToBlob(file,function(blob){ var fotoId='foto-'+Date.now()+'-'+Math.floor(Math.random()*10000); simpanFotoKeDB(fotoId,blob,function(ok){ if(!ok){ alert('Gagal simpan foto, memori HP penuh / coba lagi'); btn.innerText='+ Tambah Foto'; btn.disabled=false; return; } var url=URL.createObjectURL(blob); DB.foto.push({kisah:k,fotoId:fotoId,displayUrl:url}); save(); renderAll(); alert('Foto ditambah!'); document.getElementById('in-foto-kisah').value=''; inp.value=''; btn.innerText='+ Tambah Foto'; btn.disabled=false; }); }); }
+function gantiFoto(e){ var f=e.target.files[0]; if(!f){return;} compressImageToBlob(f,function(blob){ var r=new FileReader(); r.onload=function(){ DB.fotoUtama=r.result; save(); alert('Foto utama diganti!'); }; r.readAsDataURL(blob); }); }
+function tambahPuisi(){ var j=document.getElementById('in-puisi-judul').value; var i=document.getElementById('in-puisi-isi').value; if(!i){alert('Tulis puisinya');return;} DB.puisi.push({judul:j,isi:i}); save(); renderAll(); document.getElementById('puisi-preview').innerText=i; alert('Puisi disimpan!'); }
+function tambahSurat(){ var u=document.getElementById('in-surat-untuk').value; var i=document.getElementById('in-surat-isi').value; if(!i){alert('Tulis suratnya');return;} DB.surat.push({untuk:u,isi:i}); save(); renderAll(); document.getElementById('surat-preview').innerText=i; alert('Surat disimpan!'); }
+function renderAll(){ var html=''; if(DB.lagu.length){ for(var i=0;i<DB.lagu.length;i++){ var l=DB.lagu[i]; html+='<div class="item"><div style="flex:1"><b>'+l.judul+'</b><br><small>'+(l.penyanyi||'')+' - '+tipeLabel(l.tipe)+' - ❤️ '+(l.like||0)+'</small></div><button style="background:#B88BE0;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-weight:800" onclick="playLagu('+i+')">Play Full</button> <button class="del2" onclick="hapus(\'lagu\','+i+')">Hapus</button></div>'; } } else { html='<p class="empty">Belum ada lagu</p>'; } document.getElementById('list-lagu').innerHTML=html; var hp=''; for(var a=0;a<DB.puisi.length;a++){ var p=DB.puisi[a]; hp+='<div class="item"><div style="flex:1"><b>'+(p.judul||'Puisi')+'</b><p>'+p.isi+'</p></div><button class="del2" onclick="hapus(\'puisi\','+a+')">Hapus</button></div>'; } document.getElementById('list-puisi').innerHTML=hp; var hs=''; for(var b=0;b<DB.surat.length;b++){ var s=DB.surat[b]; hs+='<div class="item"><div style="flex:1"><b>Untuk '+(s.untuk||'')+'</b><p>'+s.isi+'</p></div><button class="del2" onclick="hapus(\'surat\','+b+')">Hapus</button></div>'; } document.getElementById('list-surat').innerHTML=hs; var cnt=document.getElementById('foto-count'); if(cnt){ cnt.innerText='📸 Galeri Kita - '+(DB.foto?DB.foto.length:0)+' Foto'; } var box=document.getElementById('list-foto-polaroid'); if(!DB.foto.length){ box.innerHTML='<p class="empty">Belum ada foto</p>'; } else { box.innerHTML=''; for(var c=0;c<DB.foto.length;c++){ (function(idxFoto){ var f=DB.foto[idxFoto]; var div=document.createElement('div'); div.className='polaroid'; div.onclick=function(){ bukaFoto(idxFoto); }; var btn=document.createElement('button'); btn.className='del'; btn.innerText='X'; btn.onclick=function(ev){ ev.stopPropagation(); hapus('foto',idxFoto); }; div.appendChild(btn); var im=document.createElement('img'); im.alt='Foto'; im.src='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="150"><rect width="200" height="150" fill="#FDECF2"/><text x="50%" y="50%" fill="#C07A9A" font-size="14" text-anchor="middle">Loading...</text></svg>'); div.appendChild(im); var sp=document.createElement('span'); sp.innerText=f.kisah||'Kenangan'; div.appendChild(sp); box.appendChild(div); getFotoUrl(f,function(url){ if(url){ im.src=url; } else { im.alt='Foto rusak - hapus & upload ulang'; } }); })(c); } } var lf=''; for(var d=0;d<DB.foto.length;d++){ lf+='<div class="item"><div style="flex:1"><b>'+DB.foto[d].kisah+'</b></div><button class="del2" onclick="hapus(\'foto\','+d+')">Hapus</button></div>'; } document.getElementById('list-foto').innerHTML=lf; }
+function hapus(k,i){ if(!confirm('Yakin hapus ini?')){return;} if(k=='lagu' && DB.lagu[i] && DB.lagu[i].mp3Id){ hapusMP3DariDB(DB.lagu[i].mp3Id); } if(k=='foto' && DB.foto[i] && DB.foto[i].fotoId){ hapusFotoDariDB(DB.foto[i].fotoId); } DB[k].splice(i,1); save(); renderAll(); if(k=='lagu'){ currentPlayingIdx=-1; } }
+function openTheme(){ document.getElementById('panel-tema').style.display='block'; }
+function setTheme(t){ document.getElementById('panel-tema').style.display='none'; if(t=='hitam'){document.body.style.background='#0A0A0A';} else if(t=='putih'){document.body.style.background='#FFF8F0';} else if(t=='kopi'){document.body.style.background='#F5EFE6';} else if(t=='sage'){document.body.style.background='#EFF5EF';} else if(t=='ungu'){document.body.style.background='#1A1025';} else {document.body.style.background='#FDECF2';} }
+if(!cekLinkPasangan()){ show('page-landing'); }
+</script><!-- FINAL FIX - FOTO NAMA SAMA JADI 1 ALBUM + HAPUS LIST BAWAH -->
+<script>
+// 1. Sembunyiin list bawah yang makan tempat itu
+(function(){
+  var s=document.createElement('style');
+  s.innerHTML='#list-foto{display:none!important}';
+  document.head.appendChild(s);
+})();
+
+// 2. Simpen renderAll lama
+var _renderLama = renderAll;
+
+// 3. Ganti renderAll baru - yang nama sama jadi 1 album
+renderAll = function(){
+  _renderLama();
+
+  var box=document.getElementById('list-foto-polaroid');
+  if(!box) return;
+  var cards=box.querySelectorAll('.polaroid');
+  if(!cards.length) return;
+
+  // Kelompokin berdasarkan nama (tulisan di bawah foto)
+  var grup={}; var urutan=[];
+  cards.forEach(function(card){
+    var nama=(card.querySelector('span')||{}).innerText||'Kenangan';
+    nama=nama.replace(/ - \d+ Foto$/,'').trim();
+    if(!grup[nama]){ grup[nama]=[]; urutan.push(nama); }
+    grup[nama].push(card);
+  });
+
+  urutan.forEach(function(nama){
+    var list=grup[nama];
+    var pertama=list[0];
+    var span=pertama.querySelector('span');
+    if(list.length>1){
+      // Jadiin 1 album
+      span.innerText=nama+' - '+list.length+' Foto';
+      // Sembunyiin duplikatnya, tapi simpen buat di-klik
+      for(var i=1;i<list.length;i++){ list[i].style.display='none'; }
+      // Kalo album di-klik, gantian nampilin foto di dalemnya
+      var idxAlbum=0;
+      var fotoIdxList=list.map(function(c){
+        return parseInt(c.getAttribute('data-idx')||'0');
+      });
+      // Cari index asli dari onclick bukaFoto(x)
+      list.forEach(function(c,ix){
+        var m=(c.getAttribute('onclick')||'').match(/bukaFoto\((\d+)\)/);
+        if(m) fotoIdxList[ix]=parseInt(m[1]);
+      });
+      pertama.onclick=function(){
+        idxAlbum=(idxAlbum+1)%fotoIdxList.length;
+        // Klik pertama buka foto pertama, klik kedua buka foto kedua, dst
+        // Biar gampang, kita buka foto sesuai giliran
+        if(idxAlbum===0) bukaFoto(fotoIdxList[0]);
+        else bukaFoto(fotoIdxList[idxAlbum]);
+        // Reset biar klik berikutnya muter lagi
+        if(idxAlbum===fotoIdxList.length-1) idxAlbum=-1;
+      };
+      // Tombol X di album = hapus semua foto di album itu
+      var btnX=pertama.querySelector('.del');
+      if(btnX){
+        btnX.onclick=function(ev){
+          ev.stopPropagation();
+          if(!confirm('Hapus semua foto di album "'+nama+'" ('+list.length+' foto)?')) return;
+          // Hapus dari belakang biar index ga geser
+          var idxs=fotoIdxList.slice().sort(function(a,b){return b-a;});
+          idxs.forEach(function(ix){
+            if(DB.foto[ix] && DB.foto[ix].fotoId) hapusFotoDariDB(DB.foto[ix].fotoId);
+            DB.foto.splice(ix,1);
+          });
+          save(); renderAll();
+        };
+      }
+    }
+  });
+};
+
+// 4. Kasih data-idx biar gampang di-track (patch bukaFoto biar ke-detect)
+// Kita tambahin data-idx pas render - caranya override getFotoUrl ga perlu, kita pake onclick yang udah ada
+</script><!-- FIX 2 - TOMBOL GESER FOTO DI ALBUM -->
+<script>
+var albumSekarang=[]; var albumIndex=0;
+
+// Simpen album pas buka foto
+var _bukaFotoLama = bukaFoto;
+bukaFoto = function(i){
+  // Cari foto-foto yang nama-nya sama kayak foto yang di-klik
+  var nama=(DB.foto[i].kisah||'Kenangan').trim();
+  albumSekarang=[];
+  for(var k=0;k<DB.foto.length;k++){
+    if((DB.foto[k].kisah||'Kenangan').trim()===nama) albumSekarang.push(k);
+  }
+  albumIndex=albumSekarang.indexOf(i);
+  if(albumIndex<0) albumIndex=0;
+  _bukaFotoLama(i);
+  updateTombolAlbum();
+};
+
+function updateTombolAlbum(){
+  var modal=document.getElementById('foto-modal');
+  if(!modal) return;
+  var cap=document.getElementById('foto-modal-cap');
+  if(cap && albumSekarang.length>1){
+    var nama=(DB.foto[albumSekarang[albumIndex]].kisah||'Kenangan');
+    cap.innerText=nama+' - Foto '+(albumIndex+1)+' dari '+albumSekarang.length;
+  }
+  var prev=document.getElementById('btn-prev-foto');
+  var next=document.getElementById('btn-next-foto');
+  if(prev) prev.style.display=albumSekarang.length>1?'block':'none';
+  if(next) next.style.display=albumSekarang.length>1?'block':'none';
+}
+
+function geserFoto(arah){
+  if(!albumSekarang.length) return;
+  albumIndex=(albumIndex+arah+albumSekarang.length)%albumSekarang.length;
+  var idx=albumSekarang[albumIndex];
+  getFotoUrl(DB.foto[idx],function(url){
+    document.getElementById('foto-modal-img').src=url;
+    updateTombolAlbum();
+  });
+}
+
+// Bikin tombol < > di modal kalo belum ada
+(function(){
+  var modal=document.getElementById('foto-modal');
+  if(!modal || document.getElementById('btn-prev-foto')) return;
+  var prev=document.createElement('button');
+  prev.id='btn-prev-foto'; prev.innerText='‹ Sebelumnya';
+  prev.style.cssText='background:#fff;color:#000;border:none;border-radius:99px;padding:12px 20px;font-weight:800;cursor:pointer;margin:6px';
+  prev.onclick=function(e){ e.stopPropagation(); geserFoto(-1); };
+  var next=document.createElement('button');
+  next.id='btn-next-foto'; next.innerText='Berikutnya ›';
+  next.style.cssText='background:#FF2D55;color:#fff;border:none;border-radius:99px;padding:12px 20px;font-weight:800;cursor:pointer;margin:6px';
+  next.onclick=function(e){ e.stopPropagation(); geserFoto(1); };
+  var wrap=document.createElement('div');
+  wrap.style.cssText='display:flex;gap:8px;margin-top:10px';
+  wrap.appendChild(prev); wrap.appendChild(next);
+  modal.appendChild(wrap);
+  // Swipe pake jari juga bisa
+  var startX=0;
+  modal.addEventListener('touchstart',function(e){ startX=e.touches[0].clientX; });
+  modal.addEventListener('touchend',function(e){
+    var dx=e.changedTouches[0].clientX-startX;
+    if(dx<-50) geserFoto(1);
+    if(dx>50) geserFoto(-1);
+  });
+})();
+</script><!-- FIX FINAL - AMAN -->
+<style>
+/* Puisi yang ke-save jadi miring rapi kayak atas */
+#daftarPuisi p, #listPuisi p, div[class*="puisi"] p{
+  white-space: pre-wrap !important;
+  font-style: italic !important;
+  font-family: Georgia, serif !important;
+  line-height: 1.8 !important;
+}
+</style>
+<script>
+document.addEventListener('click', function(e){
+  // Cari tombol Simpan Puisi
+  if(e.target.innerText && e.target.innerText.includes('Simpan Puisi')){
+    // Tunggu 1 detik, biar ke-save dulu, BARU kosongin form
+    setTimeout(function(){
+      var inputs = document.querySelectorAll('input, textarea');
+      inputs.forEach(function(inp){
+        // Cuma kosongin yang di form puisi, bukan yang lain
+        if(inp.placeholder && (inp.placeholder.toLowerCase().includes('judul') || inp.placeholder.toLowerCase().includes('puisi') || inp.placeholder.toLowerCase().includes('tulis'))){
+          inp.value = '';
+        }
+      });
+      // Cara cadangan: kalo placeholder-nya beda, kosongin 2 input di atas tombol Simpan
+      var btn = e.target;
+      var formArea = btn.parentElement;
+      if(formArea){
+        var inps = formArea.querySelectorAll('input, textarea');
+        inps.forEach(function(i){ i.value = ''; });
+      }
+    }, 1000);
+  }
+});
+</script><!-- FIX 6 - PAKSA RAPI UNIVERSAL -->
+<style>
+/* Semua tulisan puisi, paksa ada enter-nya */
+p{
+  white-space: pre-wrap !important;
+  word-break: break-word !important;
+}
+</style>
+<script>
+setInterval(function(){
+  var semuaP = document.querySelectorAll('p');
+  semuaP.forEach(function(p){
+    // Cuma yang di kartu bawah (yang ada judul Kota / yang panjang)
+    // Jangan ganggu puisi contoh atas yang udah rapi
+    if(p.innerText && p.innerText.includes('Kota ini tidak akan') && !p.dataset.rapi){
+      p.dataset.rapi = '1';
+      var teks = p.innerText;
+      // Paksa tiap kalimat jadi baris baru
+      // "sama lagi. Bukan karena" -> jadi 2 baris
+      var baru = teks.split('. ').join('.\n');
+      p.style.fontStyle = 'italic';
+      p.style.fontFamily = 'Georgia, serif';
+      p.style.lineHeight = '1.9';
+      p.innerText = baru;
+    }
+    // Versi umum: untuk puisi baru yang lu save nanti
+    if(p.innerText && p.innerText.length > 80 && p.innerText.includes('. ') && !p.dataset.rapi && p.closest('div') && p.closest('div').innerText.includes('Hapus')){
+      p.dataset.rapi = '1';
+      var t2 = p.innerText;
+      var b2 = t2.split('. ').join('.\n');
+      p.style.fontStyle = 'italic';
+      p.style.fontFamily = 'Georgia, serif';
+      p.style.lineHeight = '1.9';
+      p.innerText = b2;
+    }
+  });
+}, 800);
+</script><!-- FIX 7 - SURAT JADI KAYAK PUISI -->
+<style>
+/* Kotak input Surat, jangan monospace lagi */
+textarea{
+  font-family: Georgia, serif !important;
+  font-style: italic !important;
+  line-height: 1.8 !important;
+  white-space: pre-wrap !important;
+  letter-spacing: normal !important;
+}
+/* Kartu Surat yang ke-save */
+div:has(> h3), div:has(> h2){
+  font-family: Georgia, serif !important;
+}
+</style>
+<script>
+setInterval(function(){
+  var semuaP = document.querySelectorAll('p, div');
+  semuaP.forEach(function(p){
+    // Cari kartu Surat "Untuk Kamu"
+    if(p.innerText && p.innerText.includes('Satu nama yang akan') && p.innerText.includes('Bukan di atas batu nisan') && !p.dataset.suratRapi){
+      p.dataset.suratRapi = '1';
+      p.style.fontStyle = 'italic';
+      p.style.fontFamily = 'Georgia, serif';
+      p.style.lineHeight = '1.9';
+      p.style.whiteSpace = 'pre-wrap';
+      p.style.wordBreak = 'break-word';
+    }
+    // Umum: semua kartu yang ada tombol Hapus di dalamnya, bikin miring
+    if(p.tagName === 'P' && p.innerText && p.innerText.length > 50 && p.closest('div') && p.closest('div').innerText.includes('Hapus') && !p.dataset.suratRapi){
+      p.dataset.suratRapi = '1';
+      p.style.fontStyle = 'italic';
+      p.style.fontFamily = 'Georgia, serif';
+      p.style.lineHeight = '1.9';
+      p.style.whiteSpace = 'pre-wrap';
+    }
+  });
+}, 800);
+</script><!-- FIX RESET SURAT -->
+<script>
+document.addEventListener('click', function(e){
+  var teksTombol = e.target.innerText || '';
+  // Kalo yang di-pencet tombol Simpan Surat
+  if(teksTombol.includes('Simpan Surat')){
+    setTimeout(function(){
+      // Cari form di sekitar tombol itu
+      var tombol = e.target;
+      var wadah = tombol.parentElement;
+      // Naik 2 level biar dapet semua form-nya
+      if(wadah && wadah.parentElement) wadah = wadah.parentElement;
+
+      var inputs = wadah.querySelectorAll('input, textarea');
+      inputs.forEach(function(inp){
+        inp.value = '';
+      });
+
+      // Cadangan: kalo cara atas ga dapet, kosongin yang lagi keliatan di layar
+      // yang isinya "Kamu" dan isi surat-nya
+      document.querySelectorAll('input, textarea').forEach(function(inp){
+        if(inp.value === 'Kamu' || inp.value.includes('pulang pada dirinya')){
+          inp.value = '';
+        }
+      });
+    }, 1000); // Tunggu 1 detik biar ke-save dulu, baru kosongin
+  }
+});
+</script><!-- FIX PUISI + CATATAN JADI KOTAK PINK - AMAN, GA KENA COVER -->
+<script>
+setInterval(function(){
+  document.querySelectorAll('button').forEach(function(btn){
+    if(btn.innerText && btn.innerText.includes('Hapus')){
+      var kartu = btn.parentElement; // Cuma 1 level, ini kartunya
+      // PENGAMAN COVER: kalo ada CLYMENIA / Mulai Kisah, SKIP!
+      if(kartu && !kartu.innerText.includes('CLYMENIA') && !kartu.innerText.includes('Mulai Kisah') && !kartu.dataset.pinkBaru){
+        kartu.dataset.pinkBaru = '1';
+        kartu.style.background = '#ffd6e7';
+        kartu.style.backgroundColor = '#ffd6e7';
+        kartu.style.borderRadius = '16px';
+        kartu.style.padding = '28px 22px';
+        kartu.style.margin = '16px 0';
+        kartu.style.boxShadow = '0 2px 12px rgba(0,0,0,0.08)';
+
+        kartu.querySelectorAll('p').forEach(function(t){
+          t.style.fontFamily = 'Georgia, serif';
+          t.style.fontStyle = 'italic';
+          t.style.fontSize = '17px';
+          t.style.lineHeight = '1.9';
+          t.style.whiteSpace = 'pre-wrap';
+          t.style.color = '#4a1a2e';
+        });
+        kartu.querySelectorAll('h2,h3,h4,b,strong').forEach(function(j){
+          j.style.fontStyle = 'normal';
+          j.style.fontFamily = 'Georgia, serif';
+          j.style.color = '#4a1a2e';
+        });
+      }
+    }
+  });
+}, 800);
+</script><!-- FIX PUISI ATAS - CUMA KOTAK TULISAN, BUKAN 1 LAYAR -->
+<script>
+setInterval(function(){
+  document.querySelectorAll('p').forEach(function(t){
+    if(t.innerText && t.innerText.includes('tidak pernah selesai ditulis')){
+      // JANGAN PAKE PARENT! Langsung ke <p>-nya aja!
+      if(!t.dataset.puisiAtasFix){
+        t.dataset.puisiAtasFix = '1';
+        t.style.background = '#ffd6e7';
+        t.style.backgroundColor = '#ffd6e7';
+        t.style.borderRadius = '16px';
+        t.style.padding = '28px 22px';
+        t.style.margin = '16px 0';
+        t.style.display = 'block';
+        t.style.boxShadow = '0 2px 12px rgba(0,0,0,0.08)';
+        t.style.fontFamily = 'Georgia, serif';
+        t.style.fontStyle = 'italic';
+        t.style.fontSize = '17px';
+        t.style.lineHeight = '1.9';
+        t.style.whiteSpace = 'pre-wrap';
+        t.style.color = '#4a1a2e';
+      }
+    }
+  });
+}, 800);
+</script><!-- GANTI TOMBOL HAPUS JADI X -->
+<script>
+setInterval(function(){
+  document.querySelectorAll('button').forEach(function(btn){
+    if(btn.innerText.trim() === 'Hapus' && !btn.dataset.jadiX){
+      btn.dataset.jadiX = '1';
+      btn.innerText = '×';
+      btn.style.background = '#ff5c8a';
+      btn.style.color = 'white';
+      btn.style.border = 'none';
+      btn.style.width = '28px';
+      btn.style.height = '28px';
+      btn.style.borderRadius = '50%';
+      btn.style.fontSize = '20px';
+      btn.style.lineHeight = '1';
+      btn.style.cursor = 'pointer';
+      btn.style.display = 'flex';
+      btn.style.alignItems = 'center';
+      btn.style.justifyContent = 'center';
+      btn.style.position = 'absolute';
+      btn.style.top = '10px';
+      btn.style.right = '10px';
+      btn.style.padding = '0';
+      btn.style.zIndex = '10';
+
+      // Biar parent-nya jadi patokan posisi X
+      if(btn.parentElement){
+        btn.parentElement.style.position = 'relative';
+      }
+    }
+  });
+}, 500);
+</script><!-- GAYA TULISAN PUISI ALA SCREENSHOT - UDAH DIPERBAIKI -->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap');
+
+  /* Semua isi puisi jadi italic elegan */
+  .puisi-card p, .puisi-item p, [class*="puisi"] p {
+    font-family: 'Cormorant Garamond', Georgia, serif !important;
+    font-style: italic !important;
+    font-weight: 500 !important;
+    font-size: 17px !important;
+    line-height: 1.85 !important;
+    letter-spacing: 0.1px !important;
+    color: #3d1a2e !important;
+  }
+</style>
+
+<script>
+setInterval(function(){
+  document.querySelectorAll('p').forEach(function(t){
+    // Kena-in semua puisi yang ada di kotak pink
+    if(t.innerText && t.innerText.length > 20){
+      t.style.fontFamily = "'Cormorant Garamond', Georgia, serif";
+      t.style.fontStyle = "italic";
+      t.style.fontWeight = "500";
+      t.style.fontSize = "17px";
+      t.style.lineHeight = "1.85";
+    }
+  });
+}, 800);
+</script>
+</body>
+</html>
