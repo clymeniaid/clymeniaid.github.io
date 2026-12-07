@@ -659,4 +659,25 @@ if(localStorage.getItem('clymenia_unlocked')){
   document.getElementById('lockScreen').style.display = 'none';
 }
 </script>
+ <script>
+// AUTO-SAVE CLYMENIA - biar ga ilang pas pencet Back HP
+function autoSaveCly(){
+  try{
+    if(typeof DB === 'undefined' || !DB) return;
+    localStorage.setItem('clymenia-db', JSON.stringify(DB));
+  }catch(e){
+    try{
+      var copy = JSON.parse(JSON.stringify(DB));
+      if(copy.foto) copy.foto = {};
+      if(copy.lagu) copy.lagu.forEach(function(l){ if(l.foto) l.foto=''; });
+      localStorage.setItem('clymenia-db', JSON.stringify(copy));
+    }catch(e2){}
+  }
+}
+window.addEventListener('pagehide', autoSaveCly);
+window.addEventListener('beforeunload', autoSaveCly);
+document.addEventListener('visibilitychange', function(){ if(document.hidden) autoSaveCly(); });
+// jaga-jaga: auto-save tiap 5 detik juga
+setInterval(autoSaveCly, 5000);
+</script>
 </html>
