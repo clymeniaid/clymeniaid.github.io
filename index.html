@@ -663,18 +663,17 @@ if(localStorage.getItem('clymenia_unlocked')){
 // AUTO-SAVE CLYMENIA - biar ga ilang pas pencet Back HP
 function autoSaveCly(){
   try{
-    if(typeof DB === 'undefined' || !DB) return;
+    if(typeof DB == 'undefined' || !DB) return;
+    // BIBLE 1: Jangan pernah nimpa data lama pake DB kosong
+    if(!DB.lagu && !DB.foto && !DB.pesan && !DB.catatan) return;
+    if(DB.lagu && DB.lagu.length==0 && DB.foto && DB.foto.length==0 && DB.pesan && DB.pesan.length==0){
+      var lama = localStorage.getItem('clymenia-db');
+      if(lama && lama.length > 100) return;
+    }
     localStorage.setItem('clymenia-db', JSON.stringify(DB));
-  }catch(e){
-    try{
-      var copy = JSON.parse(JSON.stringify(DB));
-      if(copy.foto) copy.foto = {};
-      if(copy.lagu) copy.lagu.forEach(function(l){ if(l.foto) l.foto=''; });
-      localStorage.setItem('clymenia-db', JSON.stringify(copy));
-    }catch(e2){}
-  }
+  }catch(e){}
 }
-window.addEventListener('pagehide', autoSaveCly);
+  window.addEventListener('pagehide', autoSaveCly);
 window.addEventListener('beforeunload', autoSaveCly);
 document.addEventListener('visibilitychange', function(){ if(document.hidden) autoSaveCly(); });
 // jaga-jaga: auto-save tiap 5 detik juga
