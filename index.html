@@ -163,7 +163,14 @@ window.addEventListener('load', async () => {
 var DB={}; try{DB=JSON.parse(localStorage.getItem('clymenia-db')||'{}');}catch(e){DB={};}
 if(!DB.foto){DB.foto=[];}
 var idx=0; var isPlay=false; var liked=false; var likeCount=0; var audio=document.getElementById('audio-player'); var fakeTime=0; var fakeDur=210; var fakeTimer=null; var currentPlayingIdx=-1; var linkPasanganTerakhir=''; var gagalLogin=0; var lockSampai=0;
-function save(){ try{ var copy=JSON.parse(JSON.stringify(DB)); if(copy.foto){ for(var i=0;i<copy.foto.length;i++){ if(copy.foto[i].src && copy.foto[i].src.length>100){ delete copy.foto[i].src; } if(copy.foto[i].displayUrl){ delete copy.foto[i].displayUrl; } } } localStorage.setItem('clymenia-db',JSON.stringify(copy)); }catch(e){ alert('Memori penuh! Hapus foto lama dulu ya'); } }
+function save(){
+  try{
+    localStorage.setItem('clymenia-db', JSON.stringify(DB));
+    localStorage.setItem('clymenia-db-backup', JSON.stringify(DB));
+  }catch(e){
+    alert('Memori penuh! Hapus 1 foto lama dulu, foto baru ini terlalu besar.');
+  }
+}
 var mp3DB=null;
 function openMP3DB(cb){ if(mp3DB){ if(cb){cb(mp3DB);} return; } var req=indexedDB.open('clymenia-mp3',1); req.onupgradeneeded=function(e){ var db=e.target.result; if(!db.objectStoreNames.contains('mp3')){ db.createObjectStore('mp3',{keyPath:'id'}); } }; req.onsuccess=function(e){ mp3DB=e.target.result; if(cb){cb(mp3DB);} }; req.onerror=function(){ if(cb){cb(null);} }; }
 function simpanMP3KeDB(id,file,cb){ openMP3DB(function(db){ if(!db){ if(cb){cb(false);} return; } try{ var tx=db.transaction(['mp3'],'readwrite'); var st=tx.objectStore('mp3'); st.put({id:id,blob:file,name:file.name,type:file.type}); tx.oncomplete=function(){ if(cb){cb(true);} }; tx.onerror=function(){ if(cb){cb(false);} }; }catch(e){ if(cb){cb(false);} } }); }
