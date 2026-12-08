@@ -224,8 +224,23 @@ function prevLagu(){ if(!DB.lagu.length){return;} idx=(idx-1+DB.lagu.length)%DB.
 audio.addEventListener('ended', function(){ nextLagu(); });
 audio.addEventListener('error', function(){ document.getElementById('player-error').innerText='MP3 error! File kehapus / link rusak. Hapus lagu ini & tambah lagi.'; });
 audio.addEventListener('timeupdate', function(){ if(audio.duration){ var pct=(audio.currentTime/audio.duration*100)+'%'; document.getElementById('bar-progress').style.width=pct; document.getElementById('sp-bar').style.width=pct; document.getElementById('sp-kiri').innerText=formatWaktu(audio.currentTime); document.getElementById('sp-kanan').innerText=formatWaktu(audio.duration); } });
-function compressImageToBlob(file,cb){ var img=new Image(); var url=URL.createObjectURL(file); img.onload=function(){ try{ var canvas=document.createElement('canvas'); var max=900; var w=img.width||900; var h=img.height||900; if(w>max){h=Math.round(h*max/w);w=max;} if(h>max){w=Math.round(w*max/h);h=max;} canvas.width=w; canvas.height=h; var ctx=canvas.getContext('2d'); ctx.fillStyle='#ffffff'; ctx.fillRect(0,0,w,h); ctx.drawImage(img,0,0,w,h); URL.revokeObjectURL(url); canvas.toBlob(function(blob){ cb(blob||file); },'image/jpeg',0.72); }catch(e){ URL.revokeObjectURL(url); cb(file); } }; img.onerror=function(){ URL.revokeObjectURL(url); cb(file); }; img.src=url; }
-function compressImageFast(file,cb){ compressImageToBlob(file,function(blob){ var r=new FileReader(); r.onload=function(){ cb(r.result); }; r.readAsDataURL(blob); }); }
+function compressImageToBlob(file,cb){
+  var img=new Image();
+  var url=URL.createObjectURL(file);
+  img.onload=function(){
+    var max=800;
+    var w=img.width, h=img.height;
+    if(w>max || h>max){
+      if(w>h){ h=h*max/w; w=max; } else { w=w*max/h; h=max; }
+    }
+    var c=document.createElement('canvas');
+    c.width=w; c.height=h;
+    c.getContext('2d').drawImage(img,0,0,w,h);
+    URL.revokeObjectURL(url);
+    c.toBlob(function(b){ cb(b); },'image/jpeg',0.7);
+  };
+  img.src=url;
+}
 function bukaFoto(i){ var f=DB.foto[i]; if(!f){return;} getFotoUrl(f,function(url){ if(!url){ alert('Foto ini rusak / dari versi lama, hapus & upload ulang ya'); return; } document.getElementById('foto-modal-img').src=url; document.getElementById('foto-modal-cap').innerText=f.kisah||''; document.getElementById('foto-modal').classList.add('show'); }); }
 function tutupFoto(){ document.getElementById('foto-modal').classList.remove('show'); }
 function tambahFoto(){ var inp=document.getElementById('in-foto-file'); var k=document.getElementById('in-foto-kisah').value||'Kenangan'; if(!inp.files||!inp.files[0]){alert('Pilih foto dulu ya!');return;} var btn=document.getElementById('btn-foto'); btn.innerText='Proses...'; btn.disabled=true; var file=inp.files[0]; compressImageToBlob(file,function(blob){ var fotoId='foto-'+Date.now()+'-'+Math.floor(Math.random()*10000); simpanFotoKeDB(fotoId,blob,function(ok){ if(!ok){ alert('Gagal simpan foto, memori HP penuh / coba lagi'); btn.innerText='+ Tambah Foto'; btn.disabled=false; return; } var url=URL.createObjectURL(blob); DB.foto.push({kisah:k,fotoId:fotoId,displayUrl:url}); save(); renderAll(); alert('Foto ditambah!'); document.getElementById('in-foto-kisah').value=''; inp.value=''; btn.innerText='+ Tambah Foto'; btn.disabled=false; }); }); }
