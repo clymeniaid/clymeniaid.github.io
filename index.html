@@ -250,7 +250,7 @@ function compressImageToBlob(file,cb){
 }
 function bukaFoto(i){ var f=DB.foto[i]; if(!f){return;} getFotoUrl(f,function(url){ if(!url){ alert('Foto ini rusak / dari versi lama, hapus & upload ulang ya'); return; } document.getElementById('foto-modal-img').src=url; document.getElementById('foto-modal-cap').innerText=f.kisah||''; document.getElementById('foto-modal').classList.add('show'); }); }
 function tutupFoto(){ document.getElementById('foto-modal').classList.remove('show'); }
-function tambahFoto(e){
+DB.foto.push({nama:cerita||'Kenangan',cerita:cerita,url:ev.target.result,data:ev.target.result});
 if(e) e.preventDefault();
 var inp=document.getElementById('in-foto-file');
 var f=inp&&inp.files&&inp.files[0];
