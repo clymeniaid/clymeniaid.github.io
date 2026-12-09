@@ -261,7 +261,6 @@ var reader=new FileReader();
 reader.onload=function(ev){
 try{
 DB.foto.push({nama:cerita||'Kenangan',cerita:cerita,url:ev.target.result,data:ev.target.result,[STRIPPED]
-
 if(typeof simpanDB==='function') simpanDB();
 if(typeof renderAll==='function') renderAll();
 if(typeof tutupFoto==='function') tutupFoto();
