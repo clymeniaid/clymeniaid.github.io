@@ -170,7 +170,7 @@ function save(){
   }catch(e){
     alert('Memori penuh! Hapus 1 foto lama dulu, foto baru ini terlalu besar.');
   }
-function show(id){ try{ var pages=document.querySelectorAll('.page'); for(var i=0;i<pages.length;i++){ pages[i].classList.remove('active'); pages[i].style.display='none'; } var el=document.getElementById(id); if(el){ el.classList.add('active'); el.style.display='block'; } window.scrollTo(0,0); }catch(e){} } 
+function show(id){ try{ var pages=document.querySelectorAll('.page'); for(var i=0;i<pages.length;i++){ pages[i].classList.remove('active'); } var el=document.getElementById(id); if(el){ el.classList.add('active'); } window.scrollTo(0,0); }catch(e){} }
 }
 var mp3DB=null;
 function openMP3DB(cb){ if(mp3DB){ if(cb){cb(mp3DB);} return; } var req=indexedDB.open('clymenia-mp3',1); req.onupgradeneeded=function(e){ var db=e.target.result; if(!db.objectStoreNames.contains('mp3')){ db.createObjectStore('mp3',{keyPath:'id'}); } }; req.onsuccess=function(e){ mp3DB=e.target.result; if(cb){cb(mp3DB);} }; req.onerror=function(){ if(cb){cb(null);} }; }
