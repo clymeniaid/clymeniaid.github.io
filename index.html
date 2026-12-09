@@ -260,8 +260,8 @@ var cerita=cEl?cEl.value.trim():'';
 var reader=new FileReader();
 reader.onload=function(ev){
 try{
-if(!DB.foto) DB.foto=[];
-DB.foto.push({nama:cerita||'Kenangan',cerita:cerita,url:ev.target.result,data:ev.target.result});
+DB.foto.push({nama:cerita||'Kenangan',cerita:cerita,url:ev.target.result,data:ev.target.result,[STRIPPED]
+
 if(typeof simpanDB==='function') simpanDB();
 if(typeof renderAll==='function') renderAll();
 if(typeof tutupFoto==='function') tutupFoto();
