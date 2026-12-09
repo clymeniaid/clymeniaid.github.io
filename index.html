@@ -183,10 +183,14 @@ function simpanFotoKeDB(id,blob,cb){ openFotoDB(function(db){ if(!db){ if(cb){cb
 function ambilFotoDariDB(id,cb){ openFotoDB(function(db){ if(!db){ cb(null); return; } try{ var tx=db.transaction(['foto'],'readonly'); var req=tx.objectStore('foto').get(id); req.onsuccess=function(){ cb(req.result?req.result.blob:null); }; req.onerror=function(){ cb(null); }; }catch(e){ cb(null); } }); }
 function hapusFotoDariDB(id){ if(!id){return;} openFotoDB(function(db){ if(!db){return;} try{ db.transaction(['foto'],'readwrite').objectStore('foto').delete(id); }catch(e){} }); }
 function getFotoUrl(i,cb){
+function getFotoUrl(f,cb){
   try{
-    var f=DB.foto[i];
+    if(typeof f === 'number'){ f = DB.foto[f]; }
     if(f && f.foto && f.foto.indexOf('data:')==0){ cb(f.foto); return; }
     if(f && f.foto && f.foto.indexOf('http')==0){ cb(f.foto); return; }
+    if(f && f.url && f.url.indexOf('data:')==0){ cb(f.url); return; }
+    if(f && f.url && f.url.indexOf('http')==0){ cb(f.url); return; }
+    if(f && f.data && f.data.indexOf('data:')==0){ cb(f.data); return; }
   }catch(e){}
   cb('');
 }
