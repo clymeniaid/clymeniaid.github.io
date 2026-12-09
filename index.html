@@ -263,10 +263,9 @@ if(!cekLinkPasangan()){ show('page-landing'); }
 // 1. Sembunyiin list bawah yang makan tempat itu
 (function(){
   var s=document.createElement('style');
-  s.innerHTML='#list-foto{display:none!important}';
+  
   document.head.appendChild(s);
 })();
-
 // 2. Simpen renderAll lama
 var _renderLama = renderAll;
 
