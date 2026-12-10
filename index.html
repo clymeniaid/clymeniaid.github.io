@@ -171,6 +171,7 @@ if(location.search.includes('demo=1') && !(JSON.parse(localStorage.getItem('clym
 } 
 var DB={}; try{DB=JSON.parse(localStorage.getItem('clymenia-db')||'{}');}catch(e){DB={};}
 if(!DB.foto){DB.foto=[];}
+ if(location.search.includes('demo=1') && (!DB.foto||!DB.foto.length)){ DB.foto=[{kisah:'Halo',foto:'https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800'},{kisah:'Halo',foto:'https://images.unsplash.com/photo-1522098543979-ffc7f79a56c4?w=800'},{kisah:'Kuta',foto:'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800'},{kisah:'Kuta',foto:'https://images.unsplash.com/photo-1519046904884-53103b34b206?w=800'}]; DB.puisi=[{teks:'Kamu adalah rumah yang selalu ingin kupulangkan.'}]; }
 var idx=0; var isPlay=false; var liked=false; var likeCount=0; var audio=document.getElementById('audio-player'); var fakeTime=0; var fakeDur=210; var fakeTimer=null; var currentPlayingIdx=-1; var linkPasanganTerakhir=''; var gagalLogin=0; var lockSampai=0;
 function save(){
   try{
