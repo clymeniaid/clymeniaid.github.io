@@ -298,24 +298,14 @@ renderAll = function(){
       // Sembunyiin duplikatnya, tapi simpen buat di-klik
       for(var i=1;i<list.length;i++){ list[i].style.display='none'; }
       // Kalo album di-klik, gantian nampilin foto di dalemnya
-      var idxAlbum=0;
-      var fotoIdxList=list.map(function(c){
-        return parseInt(c.getAttribute('data-idx')||'0');
-      });
-      // Cari index asli dari onclick bukaFoto(x)
-      list.forEach(function(c,ix){
-        var m=(c.getAttribute('onclick')||'').match(/bukaFoto\((\d+)\)/);
-        if(m) fotoIdxList[ix]=parseInt(m[1]);
-      });
-      pertama.onclick=function(){
-        idxAlbum=(idxAlbum+1)%fotoIdxList.length;
-        // Klik pertama buka foto pertama, klik kedua buka foto kedua, dst
-        // Biar gampang, kita buka foto sesuai giliran
-        if(idxAlbum===0) bukaFoto(fotoIdxList[0]);
-        else bukaFoto(fotoIdxList[idxAlbum]);
-        // Reset biar klik berikutnya muter lagi
-        if(idxAlbum===fotoIdxList.length-1) idxAlbum=-1;
-      };
+      var fotoIdxList=[];
+DB.foto.forEach(function(f,idx){
+  if(((f.kisah||'Kenangan').trim())===nama) fotoIdxList.push(idx);
+});
+pertama.onclick=function(e){
+  if(e) e.stopPropagation();
+  if(fotoIdxList.length) bukaFoto(fotoIdxList[0]);
+};
       // Tombol X di album = hapus semua foto di album itu
       var btnX=pertama.querySelector('.del');
       if(btnX){
