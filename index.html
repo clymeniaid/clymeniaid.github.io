@@ -141,8 +141,17 @@ async function clyLogin(){
 
 // Kalo udah pernah login, langsung kebuka tanpa isi kode lagi
 window.addEventListener('load', async () => {
-      if(location.search.includes('demo=1')){
+        if(location.search.includes('demo=1')){
+    DB.nama = "Raka";
+    DB.pasangan = "Sinta";
+    DB.tgl = "2026-02-14";
+    DB.puisi = [{judul:"Untuk Sinta", isi:"Di antara ribuan cerita, kamu yang paling aku ingat. Setiap detik bersamamu, rasanya seperti rumah."}];
+    DB.surat = [{judul:"Surat Untuk Sinta", isi:"Hai Sinta, makasih ya udah nemenin aku sejauh ini. Kamu bukan cuma pasangan, tapi tempat aku pulang. - Raka"}];
+    DB.lagu = [{judul:"Hati-Hati di Jalan - Tulus", url:"https://www.youtube.com/watch?v=9qrc2y1QdCw"}];
+    DB.foto = ["https://picsum.photos/600/400?random=11", "https://picsum.photos/600/400?random=12", "https://picsum.photos/600/400?random=13"];
     document.getElementById('cly-lock').style.display = "none";
+    setTimeout(function(){ if(typeof masuk === 'function') masuk(); }, 300);
+    return;
   }
   const saved = localStorage.getItem('cly_code');
   const dbSaved = localStorage.getItem('clymenia-db');
