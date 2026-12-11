@@ -707,4 +707,18 @@ document.addEventListener('visibilitychange', function(){ if(document.hidden) au
 // jaga-jaga: auto-save tiap 5 detik juga
 setInterval(autoSaveCly, 5000);
 </script>
+ <script>
+<script>// FIX DEMO NOMOR 1 - 1 TEMPEL BERES
+(function(){
+  if(!location.search.includes('demo=1')) return;
+  localStorage.setItem('clymenia_unlocked','1');
+  var l1=document.getElementById('cly-lock');
+  var l2=document.getElementById('lockScreen');
+  if(l1) l1.style.display='none';
+  if(l2) l2.style.display='none';
+  var demoDB={nama:'Halo',pasangan:'Kuta',tgl:'2024-02-14',pin:'123456',lagu:[],puisi:[{judul:'Untuk Kuta',isi:'Kamu adalah rumah yang selalu ingin kupulangkan.'}],surat:[{untuk:'Kuta',isi:'Halo, ini contoh surat kita.'}],pesan:[{untuk:'Kuta',isi:'Halo, ini contoh surat kita.'}],catatan:[{untuk:'Kuta',isi:'Halo, ini contoh surat kita.'}],foto:[{kisah:'Halo',foto:'https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800'},{kisah:'Halo',foto:'https://images.unsplash.com/photo-1522098543979-ffc7f79a56c4?w=800'},{kisah:'Kuta',foto:'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800'},{kisah:'Kuta',foto:'https://images.unsplash.com/photo-1519046904884-53103b34b206?w=800'}]};
+  localStorage.setItem('clymenia-db',JSON.stringify(demoDB));
+  setTimeout(function(){ try{ DB=demoDB; if(typeof masuk==='function') masuk(); }catch(e){} },400);
+})();
+</script>
 </html>
