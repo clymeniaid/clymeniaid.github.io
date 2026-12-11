@@ -1,22 +1,4 @@
 <!DOCTYPE html>
-<script>
-if(location.search.includes('demo=1')){
-  localStorage.setItem('clymenia_unlocked','1');
-  localStorage.setItem('cly_code','DEMO');
-  localStorage.setItem('clymenia-db', JSON.stringify({
-    nama:'Halo', pasangan:'Kuta', tgl:'2024-02-14', pin:'123456',
-    lagu:[],
-    puisi:[{judul:'Untuk Kuta', isi:'Kamu adalah rumah yang selalu ingin kupulangkan.'}],
-    surat:[{untuk:'Kuta', isi:'Halo, ini contoh surat kita.'}],
-    foto:[
-      {kisah:'Halo', foto:'https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800'},
-      {kisah:'Halo', foto:'https://images.unsplash.com/photo-1522098543979-ffc7f79a56c4?w=800'},
-      {kisah:'Kuta', foto:'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800'},
-      {kisah:'Kuta', foto:'https://images.unsplash.com/photo-1519046904884-53103b34b206?w=800'}
-    ]
-  }));
-}
-</script>
 <html lang="id"><head><link rel="manifest" href="manifest.json"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Clymenia</title>
 <style>*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#FDECF2;color:#5A2A5A}
 .hide{display:none!important}.phone{max-width:430px;margin:10px auto;background:#FFF8F0;border-radius:32px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.2);padding-bottom:20px}
@@ -131,6 +113,12 @@ async function clyLogin(){
 // Kalo udah pernah login, langsung kebuka tanpa isi kode lagi
 window.addEventListener('load', async () => {
   const saved = localStorage.getItem('cly_code');
+  const dbSaved = localStorage.getItem('clymenia-db');
+  if(saved && dbSaved && dbSaved.includes('"nama"')){
+    document.getElementById('cly-lock').style.display = 'none';
+    setTimeout(function(){ if(typeof masuk === 'function') masuk(); }, 200);
+    return;
+  }
   if(saved){
     document.getElementById('cly-code').value = saved;
     clyLogin();
@@ -138,28 +126,14 @@ window.addEventListener('load', async () => {
 });
 </script>
 <!-- KUNCI CLYMENIA - END --> 
- <script>
-if(location.search.includes('demo=1')){
-  window.addEventListener('load', function(){
-    var lock = document.getElementById('cly-lock');
-    if(lock) lock.style.display = 'none';
-    setTimeout(function(){
-      if(typeof masuk === 'function' && DB && DB.nama === 'Halo'){
-        masuk();
-      }
-    }, 300);
-  });
-}
-</script>
 <div class="landing" id="page-landing"><div class="heart">🤍</div><h1>CLYMENIA</h1><p>Musiknya berdua.<br>Lagu, Foto, Puisi, Surat & Tanggal Jadian kita dalam 1 aplikasi.</p><button class="btn-landing" onclick="show('page-daftar')">Mulai Kisah Kita 🤍</button><button class="btn-landing2" onclick="show('page-login')">Aku Sudah Punya Akun • Masuk</button></div>
 <div class="phone hide" id="page-daftar"><br><div class="logo">CLY<span>MENIA</span></div><p class="small">Bikin kisah musik kalian berdua ♡</p><div class="card"><h3>Daftar Akun</h3><input id="r-nama" placeholder="Nama Kamu"><input id="r-pasangan" placeholder="Nama Pasangan Kamu"><label class="small" style="text-align:left;display:block">Tanggal Jadian</label><input id="r-tgl" type="date"><input id="r-pin" type="password" placeholder="Buat PIN 6 Digit - Jangan pake 123456 / tanggal lahir!" maxlength="6" inputmode="numeric"><p class="small" style="text-align:left">Jangan pake 123456, 000000, atau tanggal jadian. Pake PIN yang cuma kalian berdua yang tau.</p><button class="main" onclick="daftar()">Buat Akun & Masuk ❤️</button><button class="main btn2" onclick="show('page-login')">Udah punya akun? Login</button></div></div>
 <div class="phone hide" id="page-login"><br><div class="logo">CLY<span>MENIA</span></div><p class="small">Selamat datang kembali ♡</p><div class="card"><h3>Masuk</h3><input id="l-pin" type="password" placeholder="Masukkan PIN 6 Digit kamu" maxlength="6" inputmode="numeric"><div id="pin-lock-info"></div><button class="main" id="btn-login" onclick="login()">Masuk 🎵</button><button class="main btn2" onclick="show('page-lupa')">Lupa PIN?</button><button class="main btn2" onclick="show('page-daftar')">Belum punya akun? Daftar</button><hr><p class="small">Buat pembeli baru / ganti pasangan:</p><button class="main btn2" style="border-color:#FF5D8F!important;color:#FF5D8F!important" onclick="resetAkun()">🔄 Akun Baru - Hapus Akun Lama</button></div></div>
 <div class="phone hide" id="page-lupa"><br><div class="logo">CLY<span>MENIA</span></div><div class="card"><h3>Lupa PIN? Verifikasi Dulu</h3><p class="small">Isi 2 ini bener semua, baru PIN muncul. Biar orang lain ga bisa ngintip.</p><label class="small" style="text-align:left;display:block">Tanggal Jadian</label><input id="f-tgl" type="date"><input id="f-pasangan" placeholder="Nama Pasangan Kamu (harus persis)"><button class="main" onclick="lupa()">Cek & Tampilkan PIN</button><button class="main btn2" onclick="show('page-login')">Balik ke Login</button><p id="f-hasil" class="small"></p></div></div>
 <div class="phone hide" id="page-ganti-pin"><br><div class="logo">CLY<span>MENIA</span></div><div class="card"><h3>🔒 Ganti PIN</h3><p class="small">Harus tau PIN lama dulu</p><input id="g-pin-lama" type="password" placeholder="PIN Lama (6 digit)" maxlength="6" inputmode="numeric"><input id="g-pin-baru" type="password" placeholder="PIN Baru (6 digit)" maxlength="6" inputmode="numeric"><button class="main" onclick="gantiPin()">Ganti PIN</button><button class="main btn2" onclick="show('page-home')">Batal - Balik ke Home</button></div></div>
 <div class="phone hide" id="page-home">
-<div class="top"><div><b id="h-nama-top">Lavenya ♡</b><br><span id="h-kisah-top">& pasangan</span><br><small id="sapa">Selamat Pagi,</small></div><div><button class="btn-ungu" onclick="keluar()">☰ Keluar</button> <button class="btn-pink" onclick="downloadKenangan()">⬇ Download<br>Kenangan</button> <button class="btn-ungu" <button class="btn-ungu" onclick="openTheme()" style="display:none">🎨</button></div></div>
-<div class="backup-box"><button style="background:#4CAF50;color:#fff" onclick="backupData()">⬇ Backup Data</button><button style="background:#fff;color:#2E7D32;border:1px solid #A5D6A7" onclick="document.getElementById('restore-file').click()">⬆ Restore Data</button><input type="file" id="restore-file" accept=".json" style="display:none" onchange="restoreData(event)"></div>
-<div class="pasangan-box"style="display:none"<b>💌 Kirim ke Pasangan</b><p class="small" style="text-align:left">Pasangan buka dari HP dia, tanpa daftar ulang. Link ini isinya data kalian saat ini.</p><button class="main" onclick="kirimKePasangan()">💌 Buat Link Pasangan & Kirim ke WA</button><button class="main btn2" onclick="salinLinkPasangan()">📋 Salin Link Pasangan Aja</button><button class="main btn2" onclick="show('page-ganti-pin')">🔒 Ganti PIN</button><p class="small" id="pasangan-info">Belum ada link pasangan. Pencet tombol di atas.</p></div>
+<div class="top"><div><b id="h-nama-top">Lavenya ♡</b><br><span id="h-kisah-top">& pasangan</span><br><small id="sapa">Selamat Pagi,</small></div><div><button class="btn-ungu" onclick="keluar()">☰ Keluar</button> <button class="btn-pink" onclick="downloadKenangan()">⬇ Download<br>Kenangan</button></div>
+<div class="backup-box"><button style="background:#4CAF50;color:#fff" onclick="backupData()">⬇ Backup Data</button><button style="background:#fff;color:#2E7D32;border:1px solid #A5D6A7" onclick="document.getElementById('restore-file').click()">⬆ Restore Data</button><input type="file" id="restore-file" accept=".json" style="display:none" onchange="restoreData(event)"></dtton><p class="small" id="pasangan-info">Belum ada link pasangan. Pencet tombol di atas.</p></div>
 <p class="small" style="margin:-8px 14px 0">Backup dulu sebelum ganti HP, biar data ga ilang! File backup simpan di WA / Drive kalian.</p>
 <div class="hero"><h1>Musiknya<br>berdua.</h1><p>Playlist romantis untuk kalian berdua ♡</p></div>
 <div class="card"><h3>🎵 Playlist Kita</h3>
@@ -189,20 +163,9 @@ if(location.search.includes('demo=1')){
 <div class="sp-lyrics" id="sp-lyrics">Lagu ini buat kita berdua, putar lagu ini sambil inget kenangan kita ya...</div>
 <div class="single-embed"><small>▶ Player lagu - CUMA 1, biar ga sember:</small><div id="single-embed-box"></div><button class="main" style="background:#FF2D55;margin-top:10px" id="btn-buka-asli" onclick="bukaDiAplikasiAsli()">▶ Buka di YouTube / Musik - Dijamin Bunyi</button><p class="small" style="color:#FFD6E5;text-align:left" id="player-error">Kalo di dalem ga bunyi, pencet tombol merah di atas, langsung kebuka di aplikasi aslinya.</p></div>
 </div>
-<div class="theme" id="panel-tema" style="display:none"><b>🎨 Ganti Tema</b><br><button class="main" onclick="setTheme('pink')">🩷 Pink Pastel</button><button class="main btn2" onclick="setTheme('hitam')">🖤 Hitam Elegan</button><button class="main btn2" onclick="setTheme('putih')">🤍 Putih Bersih</button><button class="main btn2" onclick="setTheme('kopi')">🤎 Coklat Kopi</button><button class="main btn2" onclick="setTheme('sage')">🌿 Sage Green</button><button class="main btn2" onclick="setTheme('ungu')">💜 Ungu Neon</button><button class="main btn2" onclick="document.getElementById('panel-tema').style.display='none'">Tutup</button></div>
 <script>
-// MODE DEMO AMAN
-if(location.search.includes('demo=1') && !(JSON.parse(localStorage.getItem('clymenia-db')||'{}').foto||[]).length){
-  localStorage.setItem('clymenia-db', JSON.stringify({foto:[
-    {kisah:'Halo', foto:'https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800'},
-    {kisah:'Halo', foto:'https://images.unsplash.com/photo-1522098543979-ffc7f79a56c4?w=800'},
-    {kisah:'Kuta', foto:'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800'},
-    {kisah:'Kuta', foto:'https://images.unsplash.com/photo-1519046904884-53103b34b206?w=800'}
-  ], lagu:[], puisi:[{teks:'Kamu adalah rumah yang selalu ingin kupulangkan.'}]}));
-} 
 var DB={}; try{DB=JSON.parse(localStorage.getItem('clymenia-db')||'{}');}catch(e){DB={};}
 if(!DB.foto){DB.foto=[];}
- if(location.search.includes('demo=1') && (!DB.foto||!DB.foto.length)){ DB.foto=[{kisah:'Halo',foto:'https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800'},{kisah:'Halo',foto:'https://images.unsplash.com/photo-1522098543979-ffc7f79a56c4?w=800'},{kisah:'Kuta',foto:'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800'},{kisah:'Kuta',foto:'https://images.unsplash.com/photo-1519046904884-53103b34b206?w=800'}]; DB.puisi=[{teks:'Kamu adalah rumah yang selalu ingin kupulangkan.'}]; }
 var idx=0; var isPlay=false; var liked=false; var likeCount=0; var audio=document.getElementById('audio-player'); var fakeTime=0; var fakeDur=210; var fakeTimer=null; var currentPlayingIdx=-1; var linkPasanganTerakhir=''; var gagalLogin=0; var lockSampai=0;
 function save(){
   try{
@@ -339,14 +302,24 @@ renderAll = function(){
       // Sembunyiin duplikatnya, tapi simpen buat di-klik
       for(var i=1;i<list.length;i++){ list[i].style.display='none'; }
       // Kalo album di-klik, gantian nampilin foto di dalemnya
-      var fotoIdxList=[];
-DB.foto.forEach(function(f,idx){
-  if(((f.kisah||'Kenangan').trim())===nama) fotoIdxList.push(idx);
-});
-pertama.onclick=function(e){
-  if(e) e.stopPropagation();
-  if(fotoIdxList.length) bukaFoto(fotoIdxList[0]);
-};
+      var idxAlbum=0;
+      var fotoIdxList=list.map(function(c){
+        return parseInt(c.getAttribute('data-idx')||'0');
+      });
+      // Cari index asli dari onclick bukaFoto(x)
+      list.forEach(function(c,ix){
+        var m=(c.getAttribute('onclick')||'').match(/bukaFoto\((\d+)\)/);
+        if(m) fotoIdxList[ix]=parseInt(m[1]);
+      });
+      pertama.onclick=function(){
+        idxAlbum=(idxAlbum+1)%fotoIdxList.length;
+        // Klik pertama buka foto pertama, klik kedua buka foto kedua, dst
+        // Biar gampang, kita buka foto sesuai giliran
+        if(idxAlbum===0) bukaFoto(fotoIdxList[0]);
+        else bukaFoto(fotoIdxList[idxAlbum]);
+        // Reset biar klik berikutnya muter lagi
+        if(idxAlbum===fotoIdxList.length-1) idxAlbum=-1;
+      };
       // Tombol X di album = hapus semua foto di album itu
       var btnX=pertama.querySelector('.del');
       if(btnX){
@@ -737,19 +710,5 @@ window.addEventListener('beforeunload', autoSaveCly);
 document.addEventListener('visibilitychange', function(){ if(document.hidden) autoSaveCly(); });
 // jaga-jaga: auto-save tiap 5 detik juga
 setInterval(autoSaveCly, 5000);
-</script>
- <script>
-<script>// FIX DEMO NOMOR 1 - 1 TEMPEL BERES
-(function(){
-  if(!location.search.includes('demo=1')) return;
-  localStorage.setItem('clymenia_unlocked','1');
-  var l1=document.getElementById('cly-lock');
-  var l2=document.getElementById('lockScreen');
-  if(l1) l1.style.display='none';
-  if(l2) l2.style.display='none';
-  var demoDB={nama:'Halo',pasangan:'Kuta',tgl:'2024-02-14',pin:'123456',lagu:[],puisi:[{judul:'Untuk Kuta',isi:'Kamu adalah rumah yang selalu ingin kupulangkan.'}],surat:[{untuk:'Kuta',isi:'Halo, ini contoh surat kita.'}],pesan:[{untuk:'Kuta',isi:'Halo, ini contoh surat kita.'}],catatan:[{untuk:'Kuta',isi:'Halo, ini contoh surat kita.'}],foto:[{kisah:'Halo',foto:'https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800'},{kisah:'Halo',foto:'https://images.unsplash.com/photo-1522098543979-ffc7f79a56c4?w=800'},{kisah:'Kuta',foto:'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800'},{kisah:'Kuta',foto:'https://images.unsplash.com/photo-1519046904884-53103b34b206?w=800'}]};
-  localStorage.setItem('clymenia-db',JSON.stringify(demoDB));
-  setTimeout(function(){ try{ DB=demoDB; if(typeof masuk==='function') masuk(); }catch(e){} },400);
-})();
 </script>
 </html>
