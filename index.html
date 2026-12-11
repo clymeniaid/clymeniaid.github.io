@@ -141,10 +141,8 @@ async function clyLogin(){
 
 // Kalo udah pernah login, langsung kebuka tanpa isi kode lagi
 window.addEventListener('load', async () => {
-    if(location.search.includes('demo=1')){
+      if(location.search.includes('demo=1')){
     document.getElementById('cly-lock').style.display = "none";
-    setTimeout(function(){ if(typeof masuk === 'function') masuk(); }, 300);
-    return;
   }
   const saved = localStorage.getItem('cly_code');
   const dbSaved = localStorage.getItem('clymenia-db');
