@@ -1,5 +1,22 @@
 <!DOCTYPE html>
-<script>if(location.search.includes('demo=1')){localStorage.setItem('clymenia_unlocked','1');localStorage.setItem('clymenia-db',JSON.stringify({nama:'Halo',pasangan:'Kuta',tgl:'2024-02-14',pin:'123456',lagu:[],puisi:[{judul:'Untuk Kuta',isi:'Kamu adalah rumah yang selalu ingin kupulangkan.'}],surat:[{untuk:'Kuta',isi:'Halo, ini contoh surat kita.'}],pesan:[{untuk:'Kuta',isi:'Halo, ini contoh surat kita.'}],catatan:[{untuk:'Kuta',isi:'Halo, ini contoh surat kita.'}],foto:[{kisah:'Halo',foto:'https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800'},{kisah:'Halo',foto:'https://images.unsplash.com/photo-1522098543979-ffc7f79a56c4?w=800'},{kisah:'Kuta',foto:'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800'},{kisah:'Kuta',foto:'https://images.unsplash.com/photo-1519046904884-53103b34b206?w=800'}]}));}</script>
+<script>
+if(location.search.includes('demo=1')){
+  localStorage.setItem('clymenia_unlocked','1');
+  localStorage.setItem('cly_code','DEMO');
+  localStorage.setItem('clymenia-db', JSON.stringify({
+    nama:'Halo', pasangan:'Kuta', tgl:'2024-02-14', pin:'123456',
+    lagu:[],
+    puisi:[{judul:'Untuk Kuta', isi:'Kamu adalah rumah yang selalu ingin kupulangkan.'}],
+    surat:[{untuk:'Kuta', isi:'Halo, ini contoh surat kita.'}],
+    foto:[
+      {kisah:'Halo', foto:'https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800'},
+      {kisah:'Halo', foto:'https://images.unsplash.com/photo-1522098543979-ffc7f79a56c4?w=800'},
+      {kisah:'Kuta', foto:'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800'},
+      {kisah:'Kuta', foto:'https://images.unsplash.com/photo-1519046904884-53103b34b206?w=800'}
+    ]
+  }));
+}
+</script>
 <html lang="id"><head><link rel="manifest" href="manifest.json"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Clymenia</title>
 <style>*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#FDECF2;color:#5A2A5A}
 .hide{display:none!important}.phone{max-width:430px;margin:10px auto;background:#FFF8F0;border-radius:32px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.2);padding-bottom:20px}
@@ -121,6 +138,19 @@ window.addEventListener('load', async () => {
 });
 </script>
 <!-- KUNCI CLYMENIA - END --> 
+ <script>
+if(location.search.includes('demo=1')){
+  window.addEventListener('load', function(){
+    var lock = document.getElementById('cly-lock');
+    if(lock) lock.style.display = 'none';
+    setTimeout(function(){
+      if(typeof masuk === 'function' && DB && DB.nama === 'Halo'){
+        masuk();
+      }
+    }, 300);
+  });
+}
+</script>
 <div class="landing" id="page-landing"><div class="heart">🤍</div><h1>CLYMENIA</h1><p>Musiknya berdua.<br>Lagu, Foto, Puisi, Surat & Tanggal Jadian kita dalam 1 aplikasi.</p><button class="btn-landing" onclick="show('page-daftar')">Mulai Kisah Kita 🤍</button><button class="btn-landing2" onclick="show('page-login')">Aku Sudah Punya Akun • Masuk</button></div>
 <div class="phone hide" id="page-daftar"><br><div class="logo">CLY<span>MENIA</span></div><p class="small">Bikin kisah musik kalian berdua ♡</p><div class="card"><h3>Daftar Akun</h3><input id="r-nama" placeholder="Nama Kamu"><input id="r-pasangan" placeholder="Nama Pasangan Kamu"><label class="small" style="text-align:left;display:block">Tanggal Jadian</label><input id="r-tgl" type="date"><input id="r-pin" type="password" placeholder="Buat PIN 6 Digit - Jangan pake 123456 / tanggal lahir!" maxlength="6" inputmode="numeric"><p class="small" style="text-align:left">Jangan pake 123456, 000000, atau tanggal jadian. Pake PIN yang cuma kalian berdua yang tau.</p><button class="main" onclick="daftar()">Buat Akun & Masuk ❤️</button><button class="main btn2" onclick="show('page-login')">Udah punya akun? Login</button></div></div>
 <div class="phone hide" id="page-login"><br><div class="logo">CLY<span>MENIA</span></div><p class="small">Selamat datang kembali ♡</p><div class="card"><h3>Masuk</h3><input id="l-pin" type="password" placeholder="Masukkan PIN 6 Digit kamu" maxlength="6" inputmode="numeric"><div id="pin-lock-info"></div><button class="main" id="btn-login" onclick="login()">Masuk 🎵</button><button class="main btn2" onclick="show('page-lupa')">Lupa PIN?</button><button class="main btn2" onclick="show('page-daftar')">Belum punya akun? Daftar</button><hr><p class="small">Buat pembeli baru / ganti pasangan:</p><button class="main btn2" style="border-color:#FF5D8F!important;color:#FF5D8F!important" onclick="resetAkun()">🔄 Akun Baru - Hapus Akun Lama</button></div></div>
