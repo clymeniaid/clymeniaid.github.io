@@ -148,7 +148,10 @@ window.addEventListener('load', async () => {
     DB.puisi = [{judul:"Untuk Sinta", isi:"Di antara ribuan cerita, kamu yang paling aku ingat. Setiap detik bersamamu, rasanya seperti rumah."}];
     DB.surat = [{judul:"Surat Untuk Sinta", isi:"Hai Sinta, makasih ya udah nemenin aku sejauh ini. Kamu bukan cuma pasangan, tapi tempat aku pulang. - Raka"}];
     DB.lagu = [{judul:"Hati-Hati di Jalan - Tulus", url:"https://www.youtube.com/watch?v=9qrc2y1QdCw"}];
-    DB.foto = ["https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=600&q=80", "https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=600&q=80", "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600&q=80"];
+    DB.foto = [
+  {nama:"Halo", foto:["https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=600&q=80", "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80"]},
+  {nama:"Kuta", foto:["https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=600&q=80", "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600&q=80"]}
+];
     document.getElementById('cly-lock').style.display = "none";
     setTimeout(function(){ if(typeof masuk === 'function') masuk(); }, 300);
     return;
